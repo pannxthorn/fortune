@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../src/Fortune.Api/Fortune.Api.csproj" />
+    <ProjectReference Include="../../src/Fortune.Worker/Fortune.Worker.csproj" />
+  </ItemGroup>
+
+</Project>

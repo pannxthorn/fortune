@@ -1,10 +1,8 @@
 using System.Net;
-using Microsoft.AspNetCore.Mvc.Testing;
 
 namespace Fortune.Api.IntegrationTests;
 
-public sealed class HealthEndpointTests(WebApplicationFactory<Program> factory)
-    : IClassFixture<WebApplicationFactory<Program>>
+public sealed class HealthEndpointTests(FortuneApiFactory factory)
 {
     [Fact]
     public async Task GetHealth_WhenApiIsRunning_ReturnsOkWithHealthy()
