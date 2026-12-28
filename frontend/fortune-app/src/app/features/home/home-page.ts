@@ -1,15 +1,16 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { MatCardModule } from '@angular/material/card';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { MVP_DIVINATION_SYSTEMS } from './divination-systems';
+import { systemsWithAccess } from './divination-systems';
+import { SystemCard } from './system-card/system-card';
 
 @Component({
   selector: 'app-home-page',
-  imports: [MatCardModule, TranslocoPipe],
+  imports: [TranslocoPipe, SystemCard],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class HomePage {
-  protected readonly systems = MVP_DIVINATION_SYSTEMS;
+  protected readonly freeSystems = systemsWithAccess('free');
+  protected readonly membersSystems = systemsWithAccess('members');
 }

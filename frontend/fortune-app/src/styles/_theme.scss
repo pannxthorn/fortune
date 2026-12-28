@@ -1,0 +1,148 @@
+// The only place where the app's colours, fonts and shapes are defined. Components read them through
+// the --mat-sys-* variables that Angular Material creates, or the --app-* variables below, and never
+// write a colour code themselves. Token table: docs/design/README.md.
+@use 'sass:map';
+@use '@angular/material' as mat;
+@use 'breakpoints';
+
+$heading-font: Prompt, 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+$body-font: 'IBM Plex Sans Thai Looped', 'Leelawadee UI', 'Noto Sans Thai', sans-serif;
+
+// Thai vowels and tone marks stack above and below the letters. At line heights below these values
+// they reach outside the line box and get clipped, so headings, labels and body text keep them.
+$heading-line-height: 1.5;
+$label-line-height: 1.6;
+$body-line-height: 1.8;
+
+$colors: (
+  surface: #14172a,
+  surface-container: #1d2138,
+  surface-container-high: #282d49,
+  surface-container-highest: #2b2f52,
+  on-surface: #f3f1ea,
+  on-surface-variant: #b6b8c9,
+  primary: #e4b75a,
+  on-primary: #2a1d03,
+  tertiary: #ee9db4,
+  outline: #8f96bc,
+  outline-variant: #434968,
+);
+
+// Prompt is the only bundled font with weights 500 and 600, so every Material role drawn at those
+// weights (titles and labels) uses it. Body roles use IBM Plex Sans Thai Looped at 400.
+@function _typography-overrides() {
+  $overrides: ();
+  @each $size in (large, medium, small) {
+    @each $role in (display, headline, title, label, body) {
+      // Material writes each shorthand role with fixed values, so it is rebuilt from the parts
+      // to pick up the fonts and line heights changed here.
+      $name: --mat-sys-#{$role}-#{$size};
+      $overrides: map.merge(
+        $overrides,
+        (
+          #{$role}-#{$size}: var(#{$name}-weight)
+            var(#{$name}-size) /
+            var(#{$name}-line-height)
+            var(#{$name}-font),
+        )
+      );
+    }
+    @each $role in (display, headline, title) {
+      $overrides: map.merge($overrides, (#{$role}-#{$size}-line-height: $heading-line-height));
+    }
+    $overrides: map.merge(
+      $overrides,
+      (
+        title-#{$size}-font: $heading-font,
+        label-#{$size}-font: $heading-font,
+        label-#{$size}-line-height: $label-line-height,
+        body-#{$size}-line-height: $body-line-height
+      )
+    );
+  }
+  @return $overrides;
+}
+
+html {
+  // The MVP has a single dark look and no light/dark switch (see ADR 0014), so the browser draws its
+  // own controls and scrollbars dark too.
+  color-scheme: dark;
+
+  @include mat.theme(
+    (
+      color: (
+        theme-type: dark,
+        primary: mat.$yellow-palette,
+        tertiary: mat.$rose-palette,
+      ),
+      typography: (
+        plain-family: $body-font,
+        brand-family: $heading-font,
+        bold-weight: 600,
+        medium-weight: 500,
+        regular-weight: 400,
+      ),
+      density: 0,
+    )
+  );
+  @include mat.theme-overrides(map.merge($colors, _typography-overrides()));
+
+  @include mat.strong-focus-indicators(
+    (
+      border-style: solid,
+      border-width: 3px,
+      border-radius: 4px,
+      border-color: var(--mat-sys-on-surface),
+    )
+  );
+
+  @include mat.button-toggle-overrides(
+    (
+      height: 44px,
+      shape: 22px,
+      background-color: transparent,
+      divider-color: transparent,
+      text-color: var(--mat-sys-on-surface-variant),
+      selected-state-background-color: transparent,
+      selected-state-text-color: var(--mat-sys-primary),
+      label-text-size: 15px,
+      label-text-line-height: 24px,
+    )
+  );
+
+  @include mat.card-overrides(
+    (
+      filled-container-color: var(--mat-sys-surface-container-high),
+      filled-container-shape: var(--app-radius-card),
+      filled-container-elevation: none,
+    )
+  );
+
+  --app-font-heading: #{$heading-font};
+  --app-font-body: #{$body-font};
+
+  --app-radius-panel: 28px;
+  --app-radius-hero: 24px;
+  --app-radius-card: 20px;
+  --app-radius-badge: 16px;
+
+  --app-content-max-width: 1240px;
+  --app-focus-ring: 3px solid var(--mat-sys-on-surface);
+
+  // Type roles of the home page mockup: weight, size / line height, family.
+  --app-type-brand: 600 22px / #{$heading-line-height} #{$heading-font};
+  --app-type-display: 600 44px / #{$heading-line-height} #{$heading-font};
+  --app-type-section: 600 26px / #{$heading-line-height} #{$heading-font};
+  --app-type-card-title: 600 20px / #{$heading-line-height} #{$heading-font};
+  --app-type-badge: 500 14px / 22px #{$heading-font};
+  --app-type-lead: 400 18px / #{$body-line-height} #{$body-font};
+  --app-type-body: 400 16px / #{$body-line-height} #{$body-font};
+  --app-type-small: 400 14px / #{$body-line-height} #{$body-font};
+
+  @media #{breakpoints.$compact} {
+    --app-type-display: 600 28px / #{$heading-line-height} #{$heading-font};
+    --app-type-section: 600 22px / #{$heading-line-height} #{$heading-font};
+    --app-type-card-title: 600 18px / #{$heading-line-height} #{$heading-font};
+    --app-type-lead: var(--app-type-body);
+  }
+}

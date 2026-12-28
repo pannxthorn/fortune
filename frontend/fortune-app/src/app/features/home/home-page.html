@@ -1,23 +1,34 @@
-<section class="intro">
-  <h1>{{ 'home.title' | transloco }}</h1>
-  <p>{{ 'home.subtitle' | transloco }}</p>
+<section class="hero">
+  <div class="hero-text">
+    <h1>
+      <span>{{ 'home.titleLead' | transloco }}</span>&ngsp;
+      <span class="accent">{{ 'home.titleAccent' | transloco }}</span>
+    </h1>
+    <p>{{ 'home.subtitle' | transloco }}</p>
+  </div>
+  <img class="hero-art" src="assets/illustrations/hero-cards.svg" alt="" />
 </section>
 
-<ul class="systems">
-  @for (system of systems; track system.key) {
-    <li>
-      <mat-card appearance="outlined">
-        <mat-card-header>
-          <mat-card-title>{{ 'systems.' + system.key + '.name' | transloco }}</mat-card-title>
-          <mat-card-subtitle>{{ 'countries.' + system.countryKey | transloco }}</mat-card-subtitle>
-        </mat-card-header>
-        <mat-card-content>
-          <p>{{ 'systems.' + system.key + '.summary' | transloco }}</p>
-        </mat-card-content>
-        <mat-card-footer>
-          <span class="status">{{ 'home.comingSoon' | transloco }}</span>
-        </mat-card-footer>
-      </mat-card>
-    </li>
-  }
-</ul>
+<section aria-labelledby="free-title">
+  <div class="section-heading">
+    <h2 id="free-title">{{ 'home.freeTitle' | transloco }}</h2>
+    <p>{{ 'home.freeSubtitle' | transloco }}</p>
+  </div>
+  <ul class="systems free">
+    @for (system of freeSystems; track system.key) {
+      <li><app-system-card [system]="system" /></li>
+    }
+  </ul>
+</section>
+
+<section aria-labelledby="members-title">
+  <div class="section-heading">
+    <h2 id="members-title">{{ 'home.membersTitle' | transloco }}</h2>
+    <p>{{ 'home.membersSubtitle' | transloco }}</p>
+  </div>
+  <ul class="systems members">
+    @for (system of membersSystems; track system.key) {
+      <li><app-system-card [system]="system" /></li>
+    }
+  </ul>
+</section>
