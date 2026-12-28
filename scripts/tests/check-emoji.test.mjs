@@ -84,7 +84,7 @@ describe('check-emoji script', () => {
   });
 
   test('skips tracked files that were deleted from disk', () => {
-    root = createSampleRepo({ 'src/kept.cs': 'plain text\\n', 'src/deleted.cs': 'plain text\\n' });
+    root = createSampleRepo({ 'src/kept.cs': 'plain text\n', 'src/deleted.cs': 'plain text\n' });
     commitAll(root);
     rmSync(join(root, 'src/deleted.cs'));
 
