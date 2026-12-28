@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, test } from 'node:test';
 import { findEmojiInLine } from '../lib/emoji.mjs';
-import { createSampleRepo, removeSampleRepo, runCheck } from './sample-repo.mjs';
+import { commitAll, createSampleRepo, removeSampleRepo, runCheck } from './sample-repo.mjs';
 
 // Emoji are written as escapes so this test file stays readable in any editor.
 const emojiSamples = [
@@ -75,6 +77,16 @@ describe('check-emoji script', () => {
 
   test('does not scan file types outside the list', () => {
     root = createSampleRepo({ 'src/th.json': '{ "ok": "\u{2705}" }\n' });
+
+    const result = runCheck('check-emoji.mjs', root);
+
+    assert.equal(result.exitCode, 0, result.stderr);
+  });
+
+  test('skips tracked files that were deleted from disk', () => {
+    root = createSampleRepo({ 'src/kept.cs': 'plain text\\n', 'src/deleted.cs': 'plain text\\n' });
+    commitAll(root);
+    rmSync(join(root, 'src/deleted.cs'));
 
     const result = runCheck('check-emoji.mjs', root);
 

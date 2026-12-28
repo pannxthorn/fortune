@@ -21,6 +21,12 @@ export function createSampleRepo(files) {
   return root;
 }
 
+export function commitAll(root) {
+  const identity = ['-c', 'user.name=test', '-c', 'user.email=test@example.com'];
+  spawnSync('git', ['add', '-A'], { cwd: root });
+  spawnSync('git', [...identity, 'commit', '--quiet', '-m', 'sample'], { cwd: root });
+}
+
 export function removeSampleRepo(root) {
   rmSync(root, { recursive: true, force: true });
 }

@@ -1,7 +1,9 @@
 import assert from 'node:assert/strict';
+import { rmSync } from 'node:fs';
+import { join } from 'node:path';
 import { afterEach, describe, test } from 'node:test';
 import { countLines, ruleFor } from '../lib/line-count.mjs';
-import { createSampleRepo, linesOf, removeSampleRepo, runCheck } from './sample-repo.mjs';
+import { commitAll, createSampleRepo, linesOf, removeSampleRepo, runCheck } from './sample-repo.mjs';
 
 const ceilings = [
   ['backend/src/Fortune.Domain/Reading.cs', 500],
@@ -89,6 +91,16 @@ describe('check-line-count script', () => {
       '.gitignore': 'node_modules/\n',
       'node_modules/big/index.ts': linesOf(5000),
     });
+
+    const result = runCheck('check-line-count.mjs', root);
+
+    assert.equal(result.exitCode, 0, result.stderr);
+  });
+
+  test('skips tracked files that were deleted from disk', () => {
+    root = createSampleRepo({ 'src/kept.cs': linesOf(10), 'src/deleted.cs': linesOf(10) });
+    commitAll(root);
+    rmSync(join(root, 'src/deleted.cs'));
 
     const result = runCheck('check-line-count.mjs', root);
 

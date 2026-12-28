@@ -1,9 +1,10 @@
 import { execFileSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 // Asks git for tracked files plus new files that are not ignored, so bin/, obj/, node_modules/
-// and other ignored output are skipped without a separate exclusion list.
+// and other ignored output are skipped without a separate exclusion list. A tracked file that was
+// deleted but not yet committed is still listed by git, so it is dropped here.
 export function listRepoFiles(root) {
   const output = execFileSync(
     'git',
@@ -13,7 +14,7 @@ export function listRepoFiles(root) {
 
   return output
     .split('\0')
-    .filter((path) => path.length > 0)
+    .filter((path) => path.length > 0 && existsSync(join(root, path)))
     .sort();
 }
 
