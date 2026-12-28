@@ -129,7 +129,8 @@ Pipeline behaviours: validation, logging, and a transaction wrapper for commands
 - **Soft delete:** `IsDeleted` combined with an EF Core **global query filter**, so every query filters automatically.
 - **Audit fields** (`CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`): filled in by a `SaveChanges` **interceptor**.
 - **Local development:** `compose.dev.yaml` at the repository root runs PostgreSQL in Docker with a
-  development-only password. Integration tests start their own PostgreSQL container with Testcontainers.
+  development-only password, bound to `127.0.0.1`. Integration tests start their own PostgreSQL container
+  with Testcontainers. Setup steps are in [backend/README.md](../backend/README.md).
 - **Content:** reading texts sit in tables with `text_th` and `text_en` columns, seeded from versioned JSON files.
 - **Time:** all timestamps are stored in UTC. "Today" for divination is calculated in `Asia/Bangkok` through `TimeProvider`.
 - **Birth data:** birth date, birth time when known, and the **time zone of the birth place** (needed by Saju).
