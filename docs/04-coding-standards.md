@@ -177,6 +177,11 @@ come from the source texts (see [Product concept](01-product-concept.md#lucky-co
 
 - Rust handles only what needs the operating system: notifications, secure storage, deep links.
 - Business logic stays in the backend.
+- Formatting is plain `rustfmt` with no `rustfmt.toml`.
+- Lint settings live in `src-tauri/Cargo.toml` (`[lints.clippy]`) and the size thresholds in
+  `src-tauri/clippy.toml`.
+- A window gets only the permissions listed in `src-tauri/capabilities/`. Add a permission in the
+  same PR as the code that needs it, never a broad one "for later".
 
 ## 13. Git
 
@@ -239,7 +244,7 @@ With one use case per handler and one algorithm per class, most files will sit w
 | Angular | angular-eslint, Prettier |
 | Angular size | ESLint `max-lines`, `max-lines-per-function`, `max-params`, `max-depth`, `complexity` |
 | Rust | `cargo clippy -- -D warnings`, `cargo fmt` |
-| Rust size | clippy `too_many_lines` and `cognitive_complexity` (thresholds in `clippy.toml`). File length: CI line-count script. |
+| Rust size | clippy `too_many_lines` (60), `cognitive_complexity` (15) and `too_many_arguments` (5), thresholds in `src-tauri/clippy.toml`. File length: CI line-count script. Nesting depth: code review. |
 | No emoji | CI script scans source and documentation files (`.cs`, `.ts`, `.html`, `.scss`, `.rs`, `.md`) and fails on any emoji character |
 | Commits | Conventional Commits |
 | CI | GitHub Actions runs everything above on each pull request |

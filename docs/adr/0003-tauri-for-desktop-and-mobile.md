@@ -16,6 +16,11 @@ Rust is used only for OS integration: local notifications, secure token storage 
 - **Local notifications** are scheduled on the device only on mobile, with 7 days of messages loaded
   ahead. The desktop notification plugin shows a notification immediately and cannot schedule one, so
   on desktop the day's message is shown while the app is open.
+- Every pull request runs `cargo fmt`, `cargo clippy` and a release build of the desktop app on a
+  Windows runner, so a change that breaks the Windows build cannot be merged. A CI build is not the
+  same as opening the app: running it on a real Windows machine stays a manual check.
+- The webview has a strict content security policy from the start (see
+  [Architecture](../02-architecture.md#frontend)), so later PRs open only the addresses they need.
 
 ## Consequences
 
