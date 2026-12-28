@@ -7,6 +7,7 @@ within a few minutes. Tools enforce these rules wherever they can, so nobody has
 
 - Use the [Glossary](GLOSSARY.md) for every Thai domain term. One concept gets one English name everywhere.
 - Follow .NET conventions: `PascalCase` types and members, `camelCase` locals, `_camelCase` private fields.
+  Private `const` and private `static readonly` fields use `PascalCase`, like `MaxCardsPerDraw`.
 - Commands and queries are named **verb + noun + kind**: `CreateSubscriptionCommand`, `GetReadingHistoryQuery`.
 - Booleans read as questions: `IsActive`, `HasActivePlan`, `CanDraw`.
 
