@@ -1,6 +1,6 @@
 # ADR 0009 — Quartz.NET for scheduled jobs
 
-**Status:** Accepted · 2026-12
+**Status:** Accepted · 2026-12 (revised 2026-12-28)
 
 ## Context
 Members get a lucky-colour notification every day at 06:00 Asia/Bangkok. The job must survive
@@ -8,6 +8,8 @@ restarts, must not send twice, and must be able to run on more than one worker.
 
 ## Decision
 Use **Quartz.NET** in a separate `Fortune.Worker` host, with a PostgreSQL job store and clustering.
+Quartz alone does not stop a message being sent twice: the job reserves a notification log row
+before sending, and resends with the same LINE retry key.
 Design details: [Background jobs](../03-background-jobs.md).
 
 ## Consequences

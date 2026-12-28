@@ -1,6 +1,6 @@
 # ADR 0013 — Moderate file and function size limits
 
-**Status:** Accepted · 2026-12
+**Status:** Accepted · 2026-12 (revised 2026-12-28)
 
 ## Context
 Size limits keep code readable, but there is no industry standard. Common tool defaults vary widely:
@@ -19,6 +19,7 @@ Details: [Coding standards §14](../04-coding-standards.md#14-file-and-function-
 
 - Files: C# 300 / 500, Angular `.ts` 300 / 400, templates 200 / 300, Rust 400 / 600, tests 500 / 800
 - Methods: 40 / 60 lines, ≤ 5 parameters, nesting ≤ 4, complexity ≤ 15
+- In C#, parameter count and nesting depth are checked in code review. Every other limit is checked by CI.
 
 ## Consequences
 
@@ -26,7 +27,7 @@ Details: [Coding standards §14](../04-coding-standards.md#14-file-and-function-
 
 - Matches what working teams use, so it reads as realistic, not dogmatic
 - Catches real problems (god classes, long methods) without forcing artificial splits
-- Enforced automatically in CI
+- Mostly enforced automatically in CI
 
 **Negative**
 

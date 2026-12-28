@@ -48,6 +48,9 @@ public static Color ColorOf(DayOfWeek day) => day switch
 };
 ```
 
+The colours in this example only show the coding style. They are not the app's colour rules, which
+come from the source texts (see [Product concept](01-product-concept.md#lucky-colour-of-the-day)).
+
 ## 3. Small functions, early returns
 
 Each function does one thing at one level of abstraction. Use guard clauses instead of nested `if`s.
@@ -134,6 +137,9 @@ public void ColorOf_ReturnsTraditionalDayColor(DayOfWeek day, Color expected)
 }
 ```
 
+The colours in this example only show the coding style. They are not the app's colour rules, which
+come from the source texts (see [Product concept](01-product-concept.md#lucky-colour-of-the-day)).
+
 ## 11. Angular
 
 - Standalone components, **signals**, `OnPush`
@@ -159,6 +165,9 @@ These limits are a moderate middle ground, close to the defaults of common tools
 
 - **Target:** the normal size to aim for
 - **Ceiling:** CI fails above this, and the file has to be split
+
+In C#, parameter count and nesting depth are checked in code review, not by CI.
+All other limits are checked by CI.
 
 Lines are counted as shown in the editor, including blank lines and comments.
 
@@ -197,7 +206,7 @@ With one use case per handler and one algorithm per class, most files will sit w
 | Area | Tooling |
 |---|---|
 | C# | `.editorconfig`, .NET analyzers (`AnalysisLevel` = `latest-recommended`), `TreatWarningsAsErrors`, `dotnet format` |
-| C# size | Method length: Meziantou.Analyzer `MA0051` (60 lines). Complexity: `CA1502`. File length: CI line-count script. |
+| C# size | Method length: Meziantou.Analyzer `MA0051` (60 lines). Complexity: `CA1502`. File length: CI line-count script. Parameter count and nesting depth: code review. |
 | Angular | angular-eslint, Prettier |
 | Angular size | ESLint `max-lines`, `max-lines-per-function`, `max-params`, `max-depth`, `complexity` |
 | Rust | `cargo clippy -- -D warnings`, `cargo fmt` |
