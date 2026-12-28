@@ -47,8 +47,13 @@ Tojeong Bigyeol (토정비결), Vedic astrology (Jyotish), Western zodiac, numer
 
 ### Tarot
 
+- The deck has **78 cards**: 22 Major Arcana and 56 Minor Arcana (Wands, Cups, Swords, Pentacles,
+  each Ace to Ten, then Page, Knight, Queen, King). Names and Major Arcana numbers follow Waite's
+  *The Pictorial Key to the Tarot*, so Strength is 8 and Justice is 11.
 - Two spreads: **one card**, and **three cards** (past, present, future).
-- The server draws the cards. Each card has a 50 % chance of being reversed.
+- The server draws the cards. A card never appears twice in one draw, and each card has a 50 % chance
+  of being reversed.
+- Until the Minor Arcana readings are written, draws use only the **22 Major Arcana**.
 - A draw is random, but the same drawn cards always give the same text
   (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)).
 
