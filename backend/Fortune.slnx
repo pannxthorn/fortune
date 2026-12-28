@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Fortune.Api/Fortune.Api.csproj" />
+    <Project Path="src/Fortune.Application/Fortune.Application.csproj" />
+    <Project Path="src/Fortune.Domain/Fortune.Domain.csproj" />
+    <Project Path="src/Fortune.Infrastructure/Fortune.Infrastructure.csproj" />
+    <Project Path="src/Fortune.Worker/Fortune.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Fortune.Api.IntegrationTests/Fortune.Api.IntegrationTests.csproj" />
+    <Project Path="tests/Fortune.Application.Tests/Fortune.Application.Tests.csproj" />
+    <Project Path="tests/Fortune.Domain.Tests/Fortune.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
