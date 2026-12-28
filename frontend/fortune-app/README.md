@@ -5,7 +5,7 @@ folder layout and the rules it follows.
 
 ## Requirements
 
-Node.js 22 or later and npm.
+Node.js 22 (22.22.3 or later), 24 (24.15 or later) or 26 and later, as Angular 22 requires, and npm.
 
 ## Commands
 
