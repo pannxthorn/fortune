@@ -1,0 +1,46 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{csproj,props,targets,slnx,json,xml,yml,yaml}]
+indent_size = 2
+
+[*.cs]
+# Layout
+csharp_new_line_before_open_brace = all
+csharp_using_directive_placement = outside_namespace:warning
+dotnet_sort_system_directives_first = true
+
+# Coding standards section 9: file-scoped namespaces, primary constructors, var when obvious
+csharp_style_namespace_declarations = file_scoped:warning
+csharp_style_prefer_primary_constructors = true:warning
+csharp_style_var_for_built_in_types = true:suggestion
+csharp_style_var_when_type_is_apparent = true:suggestion
+csharp_style_var_elsewhere = false:suggestion
+dotnet_diagnostic.IDE0161.severity = warning
+dotnet_diagnostic.IDE0290.severity = warning
+
+# Remove unused usings
+dotnet_diagnostic.IDE0005.severity = warning
+
+# Coding standards section 1: _camelCase private fields
+dotnet_naming_rule.private_fields_are_camel_case_with_underscore.severity = warning
+dotnet_naming_rule.private_fields_are_camel_case_with_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_are_camel_case_with_underscore.style = camel_case_with_underscore
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_style.camel_case_with_underscore.capitalization = camel_case
+dotnet_naming_style.camel_case_with_underscore.required_prefix = _
+dotnet_diagnostic.IDE1006.severity = warning
+
+# Coding standards section 14: method length 60 lines, complexity 15 (threshold in CodeMetricsConfig.txt)
+MA0051.maximum_lines_per_method = 60
+MA0051.maximum_statements_per_method = 0
+dotnet_diagnostic.MA0051.severity = warning
+dotnet_diagnostic.CA1502.severity = warning

@@ -1,0 +1,3 @@
+[*.cs]
+# Coding standards section 10: tests are named Method_Scenario_ExpectedResult
+dotnet_diagnostic.CA1707.severity = none
