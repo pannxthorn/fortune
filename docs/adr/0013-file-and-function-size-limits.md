@@ -20,6 +20,8 @@ Details: [Coding standards §14](../04-coding-standards.md#14-file-and-function-
 - Files: C# 300 / 500, Angular `.ts` 300 / 400, templates 200 / 300, Rust 400 / 600, tests 500 / 800
 - Methods: 40 / 60 lines, ≤ 5 parameters, nesting ≤ 4, complexity ≤ 15
 - In C#, parameter count and nesting depth are checked in code review. Every other limit is checked by CI.
+- Angular test files (`*.spec.ts`) have no function length limit, because ESLint counts a whole
+  `describe` block as one function. The 800-line file ceiling still applies.
 
 ## Consequences
 

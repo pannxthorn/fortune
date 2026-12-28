@@ -42,6 +42,8 @@ module.exports = defineConfig([
     files: ['**/*.spec.ts', 'src/testing/**/*.ts'],
     rules: {
       'max-lines': ['error', { max: 800, skipBlankLines: false, skipComments: false }],
+      // ESLint counts a whole describe block as one function, so the length limit cannot apply here.
+      'max-lines-per-function': 'off',
     },
   },
   {
