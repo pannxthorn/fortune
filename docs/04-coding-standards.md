@@ -131,6 +131,9 @@ Nullable reference types are on, and warnings are errors.
 
 - Use interfaces **only at boundaries**: database, LINE, Stripe, time. Domain logic uses plain classes.
 - Inject `TimeProvider`, never call `DateTime.Now`, so time-based rules can be tested.
+- Pass a `Random` into code that draws at random, never create one inside it, so draws can be tested.
+  The server passes `Random.Shared`. A test passes a subclass that overrides `Next` with fixed results,
+  so `Random` needs no interface of its own.
 - Add no abstraction until a second real use appears.
 
 ## 8. Async

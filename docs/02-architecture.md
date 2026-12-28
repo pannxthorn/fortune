@@ -302,7 +302,7 @@ frontend/fortune-app/
 
 | Level | Scope | Tools |
 |---|---|---|
-| Unit | Divination algorithms, domain rules. They have no I/O, so they run fast. Saju pillars are compared with a reliable manseryeok (만세력) calendar. | xUnit, Shouldly, `FakeTimeProvider` |
+| Unit | Divination algorithms, domain rules. They have no I/O, so they run fast. Saju pillars are compared with a reliable manseryeok (만세력) calendar. Tarot draws use a `Random` subclass with fixed results. | xUnit, Shouldly, `FakeTimeProvider` |
 | Architecture | No module uses another module's entities or schema. Every command and query returns `Result`, and validation attributes on positional records use the `property:` target. | xUnit, Mono.Cecil, reflection |
 | Application | Handlers with fake ports | xUnit |
 | Integration | API + real PostgreSQL + Quartz job | WebApplicationFactory, Testcontainers |

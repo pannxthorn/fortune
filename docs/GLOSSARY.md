@@ -27,6 +27,12 @@ Add a row here before you introduce a new term.
 | 만세력 (มันเซรยอก) | `Manseryeok` | Reference calendar of pillars, used to check Saju results in tests |
 | おみくじ (โอมิคุจิ) | `Omikuji` | Japanese shrine fortune slip |
 | ไพ่ทาโรต์ | `TarotCard` | One of the 78 tarot cards |
+| ไพ่ชุดใหญ่ (เมเจอร์อาร์คานา) | `MajorArcanum` (one card), `Arcana.Major` | The 22 numbered trump cards, The Fool (0) to The World (21) |
+| ไพ่ชุดเล็ก (ไมเนอร์อาร์คานา) | `Arcana.Minor` | The 56 suit cards |
+| ชุดไพ่ | `Suit` | Wands, Cups, Swords or Pentacles |
+| ลำดับไพ่ในชุด | `MinorRank` | Ace to Ten, then Page, Knight, Queen, King |
+| รูปแบบการวางไพ่ | `TarotSpread` | One card, or three cards (past, present, future) |
+| ตำแหน่งไพ่ | `SpreadPosition` | The place of a card in a spread: `Only`, `Past`, `Present`, `Future` |
 | หัวกลับ | `Reversed` | A tarot card drawn upside down |
 | สมาชิก | `Member` | A user with an active subscription |
 | แพ็กเกจ | `Plan` | A monthly or yearly subscription plan |

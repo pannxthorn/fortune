@@ -14,7 +14,8 @@ come from curated content stored as data (`text_th`, `text_en`). Content is rewr
 words from public-domain sources.
 
 - **Draws are random, text is fixed.** The server draws tarot cards (one-card and three-card spreads,
-  50 % chance of reversed). The same drawn cards always give the same text.
+  50 % chance of reversed). The same drawn cards always give the same text. The draw takes its
+  randomness from a `Random` passed in, so tests fix the result.
 - **No AI at runtime.** The app never generates a reading with AI while it is being used.
 - **Who writes the content.** The content is drafted with AI help from **named public-domain texts**,
   and the project owner reviews every piece before it is merged.
