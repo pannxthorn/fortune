@@ -46,12 +46,13 @@ h1 span {
   text-wrap: balance;
 }
 
+// The whole fan stays visible and centred, with the cards cut only by the bottom edge.
 .hero-art {
   flex: 1 1 440px;
   min-width: 0;
   height: 340px;
-  object-fit: cover;
-  object-position: bottom;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 section:not(.hero) {
@@ -100,6 +101,7 @@ h2 {
 
   .hero {
     flex-direction: column;
+    flex-wrap: nowrap;
     border-radius: var(--app-radius-panel);
     background: var(--mat-sys-surface-container);
   }

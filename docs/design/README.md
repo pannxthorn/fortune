@@ -7,6 +7,7 @@ in `frontend/fortune-app/src/styles/_theme.scss`.
 ## Mockups
 
 Approved 2026-12-28. The cards show "coming soon" until each reading's PR makes it work.
+The images are at twice the size in pixels, saved with fewer colours to keep the repository small.
 
 | | 1280 px | 390 px |
 |---|---|---|
@@ -68,12 +69,3 @@ Buttons and toggles are 44 px high, so they are easy to tap.
 Drawn for this project, one SVG file each in `frontend/fortune-app/src/assets/illustrations/`. Their
 colours are part of the drawing and are not tokens. The tarot card faces and readings of the tarot
 mockup are placeholders and are reviewed separately before PR 11.
-
-## Screenshots of the app
-
-Rendered from the built app in Chromium on 2026-12-28, to compare with the mockups.
-
-| | 360 px | 390 px | 768 px | 1280 px | 1920 px |
-|---|---|---|---|---|---|
-| Thai | [360](screenshots/home-th-360.png) | [390](screenshots/home-th-390.png) | [768](screenshots/home-th-768.png) | [1280](screenshots/home-th-1280.png) | [1920](screenshots/home-th-1920.png) |
-| English | [360](screenshots/home-en-360.png) | [390](screenshots/home-en-390.png) | - | [1280](screenshots/home-en-1280.png) | [1920](screenshots/home-en-1920.png) |

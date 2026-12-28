@@ -1,6 +1,9 @@
-// Material clips the group to its rounded shape, which would also cut off the focus ring.
+// One continuous pill behind both languages. Material clips the group to its rounded shape, which
+// would also cut off the focus ring.
 .mat-button-toggle-group {
   overflow: visible;
+  border-radius: 22px;
+  background: var(--mat-sys-surface-container);
 }
 
 .mat-button-toggle {
