@@ -41,7 +41,7 @@ flowchart LR
 | Database | PostgreSQL | [ADR 0004](adr/0004-postgresql.md) |
 | Identifiers | UUID v7 | [ADR 0008](adr/0008-uuid-v7-instead-of-hashids.md) |
 | Auth | ASP.NET Core Identity + JWT access/refresh tokens | [ADR 0010](adr/0010-aspnet-identity.md) |
-| Validation | Built-in .NET 10 validation (FluentValidation for complex rules if needed) | — |
+| Validation | Built-in .NET DataAnnotations attributes and `IValidatableObject`, checked by a Mediator pipeline behaviour (FluentValidation for complex rules if needed) | — |
 | Scheduled jobs | Quartz.NET | [ADR 0009](adr/0009-quartz-for-scheduled-jobs.md) |
 | Payments | Stripe, test mode | [ADR 0011](adr/0011-stripe-test-mode-subscriptions.md) |
 | Messaging | LINE Messaging API (account linking by one-time code, no LINE sign-in) | [ADR 0010](adr/0010-aspnet-identity.md) |
@@ -62,10 +62,12 @@ The Clean Architecture dependency rule applies inside the solution.
 backend/
 ├─ src/
 │  ├─ Fortune.Domain/            Entities, value objects, divination algorithms (pure, no I/O)
+│  │  ├─ Common/                 Result, Error, Language (shared by every module)
 │  │  ├─ Divination/             Tarot, Omikuji, LuckyColor, Mahathaksa, Saju
 │  │  ├─ Membership/             User profile, BirthData
 │  │  └─ Billing/                Subscription, Plan
 │  ├─ Fortune.Application/       Use cases (commands, queries, handlers), ports (interfaces)
+│  │  ├─ Common/Behaviors/       Mediator pipeline behaviours
 │  │  ├─ Divination/
 │  │  ├─ Membership/
 │  │  ├─ Billing/
@@ -120,7 +122,18 @@ How the boundaries are kept with one `IAppDbContext` ([ADR 0002](adr/0002-modula
 | Why | Change tracking, transactions, domain rules | Fast SQL with projections straight into DTOs |
 | Example | `StartSubscriptionCommand` | `GetReadingHistoryQuery` |
 
-Pipeline behaviours: validation, logging, and a transaction wrapper for commands.
+Every command and query returns `Result` or `Result<T>`; an architecture test fails the build otherwise,
+because the behaviours below skip any other response type without an error. The Mediator pipeline runs these behaviours
+in order before the handler:
+
+1. **Logging:** logs the message name, how long it took, and the error code when it failed.
+   The message content is never logged, because it can hold personal data such as a birth date.
+2. **Validation:** checks the DataAnnotations attributes and `IValidatableObject` rules of the message.
+   An invalid message never reaches its handler; it returns a validation error instead.
+   Validation runs in the pipeline rather than at the endpoint, so commands sent by the worker are checked too.
+
+A transaction wrapper for commands is added with the first command that writes several rows
+(audit fields and soft delete arrive in the same pull request).
 
 ## Data
 
@@ -183,11 +196,68 @@ stateDiagram-v2
 ## API conventions
 
 - Minimal API endpoint groups per module: `/api/divination`, `/api/membership`, `/api/billing`
-- Errors use **ProblemDetails** (RFC 9457). Handlers return a `Result`, which the endpoint maps to an HTTP status.
-- `Accept-Language` (`th` / `en`) selects the reading language
-- Built-in **rate limiting** (stricter on auth endpoints), plus **health checks** at `/health`.
-  Free draws have no daily limit; rate limiting is the only protection.
-- OpenAPI document with a **Scalar** UI in development
+- Endpoints send a command or query through Mediator and turn its `Result` into a response with
+  `ToHttpResult()`: `200` with the value, `204` for a `Result` without a value, or an error.
+
+### Errors
+
+Every error response is **ProblemDetails** (RFC 9457) with the media type `application/problem+json`:
+failed results, validation errors, unknown routes, rate limits and unhandled exceptions.
+
+```json
+{
+  "type": "https://tools.ietf.org/html/rfc9110#section-15.5.5",
+  "title": "Not Found",
+  "status": 404,
+  "detail": "The card does not exist.",
+  "traceId": "00-769c10d52642c9419ea8d5eb83a1ab0d-976303b917a26b05-00",
+  "code": "divination.card_not_found"
+}
+```
+
+- **`code`** is always present and stable, so the app translates it with Transloco.
+  Errors from a module are named `module.snake_case`. Errors made by the pipeline have no prefix:
+  `validation_failed`, `not_found`, `too_many_requests`, `internal_error`.
+- **`detail`** is English text for developers. The API does not translate error messages.
+- A validation error (`400`) also has `errors`: messages per field, with field names in camelCase.
+- A request the endpoint cannot bind, such as broken JSON or a value of the wrong type, returns `400`
+  with `code` `bad_request` in every environment (`RouteHandlerOptions.ThrowOnBadRequest` is off).
+- An unhandled exception returns `500` without the exception message or stack trace, in every
+  environment. The exception is logged with the same `traceId`.
+
+| `ErrorType` | HTTP status |
+|---|---|
+| `Validation` | 400 |
+| `Unauthorized` | 401 |
+| `Forbidden` (including "subscription required") | 403 |
+| `NotFound` | 404 |
+| `Conflict` | 409 |
+
+### Language
+
+- `Accept-Language` selects the reading language: `th` or `en`, including regional forms such as
+  `en-US`, with quality values respected. Any other language, or no header, falls back to **`th`**,
+  the same default as the app.
+- The response says which language was used in `Content-Language`.
+- Endpoints read the choice with `HttpContext.GetLanguage()` and pass it to queries as a `Language` value.
+- Only the UI culture follows the header. The formatting culture stays invariant, because the Thai
+  culture formats dates in the Buddhist calendar.
+
+### Rate limiting and health
+
+- Built-in ASP.NET Core **rate limiting**, per client IP address, in fixed one-minute windows:
+  **60 requests** for every endpoint, and **10** on top of that for auth endpoints
+  (the `auth` policy). Both numbers are in the `RateLimiting` section of `appsettings.json`.
+- A rejected request gets `429` with a `Retry-After` header.
+- Free draws have no daily limit; rate limiting is the only protection.
+- Behind Caddy, the client IP is the proxy's address until forwarded headers are set up with deployment.
+- **Health checks** at `/health`, without rate limiting.
+
+### Logging and API docs
+
+- **Serilog** writes one structured line per request (method, path, status, duration) to the console.
+  Levels are set in the `Serilog` section of `appsettings.json`.
+- OpenAPI document at `/openapi/v1.json` with a **Scalar** UI at `/scalar`, in Development only.
 
 ## Frontend
 
@@ -233,7 +303,7 @@ frontend/fortune-app/
 | Level | Scope | Tools |
 |---|---|---|
 | Unit | Divination algorithms, domain rules. They have no I/O, so they run fast. Saju pillars are compared with a reliable manseryeok (만세력) calendar. | xUnit, Shouldly, `FakeTimeProvider` |
-| Architecture | No module uses another module's entities or schema | xUnit, Mono.Cecil |
+| Architecture | No module uses another module's entities or schema. Every command and query returns `Result`, and validation attributes on positional records use the `property:` target. | xUnit, Mono.Cecil, reflection |
 | Application | Handlers with fake ports | xUnit |
 | Integration | API + real PostgreSQL + Quartz job | WebApplicationFactory, Testcontainers |
 | Frontend | Components and services | Angular testing tools |

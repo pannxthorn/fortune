@@ -65,6 +65,9 @@ dotnet_diagnostic.CA1502.severity = warning
 # ASP.NET Core and the generic host have no SynchronizationContext, so ConfigureAwait(false) adds noise only
 dotnet_diagnostic.MA0004.severity = none
 
+# The code is only used from C#, so names that are keywords in other .NET languages (Error in VB) are fine
+dotnet_diagnostic.CA1716.severity = none
+
 # EF Core migrations are generated code (coding standards section 14)
 [**/Migrations/*.cs]
 generated_code = true
