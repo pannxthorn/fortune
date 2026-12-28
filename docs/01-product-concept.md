@@ -19,7 +19,7 @@ This is a **portfolio project**. It is non-commercial and is built to show:
 
 Systems fall into two groups. The group decides what input the user gives:
 
-- **Draw:** random or chosen by the user. No personal data needed.
+- **Draw:** the server draws at random. No personal data needed.
 - **Birth data:** calculated from date of birth. Some systems also need the time of birth.
 
 | Country | System | Group | Tier | Phase |
@@ -43,24 +43,80 @@ Notes:
 **Future ideas:** Chinese BaZi (八字), Kau Cim (เซียมซี), I Ching, Chinese zodiac, Korean
 Tojeong Bigyeol (토정비결), Vedic astrology (Jyotish), Western zodiac, numerology.
 
+## System rules (MVP)
+
+### Tarot
+
+- Two spreads: **one card**, and **three cards** (past, present, future).
+- The server draws the cards. Each card has a 50 % chance of being reversed.
+- A draw is random, but the same drawn cards always give the same text
+  (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)).
+
+### Birth weekday (Thai systems)
+
+Mahathaksa and the lucky colour use the **birth weekday**, which has **eight** types:
+Sunday to Saturday, plus **Wednesday night (Rahu, ราหู)** as a separate type.
+
+- A Thai day starts at **06:00**, so a birth before 06:00 counts as the previous day.
+- If the birth time is unknown, a Wednesday birth counts as **Wednesday daytime**, and the app tells
+  the user so.
+- These rules apply to the Thai systems only. Saju has its own day boundary (below).
+
+### Lucky colour of the day
+
+- **Lucky colour:** the colour for today's weekday, from Sunthorn Phu's poem
+  **Sawatdi Raksa (สวัสดิรักษาคำกลอน)**. It is the same for every member on a given day.
+- **Colour to avoid:** the **kalakini (กาลกิณี)** colour of the member's birth weekday, from Mahathaksa.
+- **If the two are the same colour,** the app recommends the colour of the birth weekday's
+  **Sri (ศรี)** position instead of the lucky colour.
+- The colour tables must be taken from the actual texts, checked before the lucky-colour backend is
+  built. They are never written from memory.
+
+### Saju
+
+- The profile stores the **time zone of the birth place**.
+- Birth time is used as clock time, with **no solar time correction**.
+- The **year pillar** changes at **Ipchun (입춘)**, not on 1 January or the lunar new year.
+- The **month pillar** changes at each of the **12 jeolgi (절기)** solar terms, not on day 1 of the month.
+- A new **day** starts at **00:00**. This applies to Saju only; the Thai systems use 06:00.
+- If the birth time is unknown, the app shows **three pillars** (year, month, day) and no hour pillar.
+- Tests compare results with a reliable **manseryeok (만세력)** calendar.
+
 ## User tiers
 
-| | Free (no account) | Member (paid subscription) |
-|---|---|---|
-| Systems | Draw systems only | All systems |
-| Account | Not required | Sign-up + monthly or yearly subscription |
-| Stored data | None | Birth date/time, reading history, subscription history |
-| Daily notification | — | Lucky colour of the day |
+| | Free (no account) | Signed up, no active subscription | Member (paid subscription) |
+|---|---|---|---|
+| Systems | Draw systems only | Draw systems only | All systems |
+| Account | Not required | Sign-up | Sign-up + monthly or yearly subscription |
+| Stored data | None | Profile and past reading history stay visible | Birth date/time, reading history, subscription history |
+| Daily notification | None | None | Lucky colour of the day |
+
+A user whose subscription is unpaid or has expired has the same access as a free user, but can still
+see their profile and past history.
+
+Free draws have **no daily limit**. Only rate limiting protects the API from rapid repeated calls.
 
 Payments run in **Stripe test mode** (see [ADR 0011](adr/0011-stripe-test-mode-subscriptions.md)).
+
+| Plan | Price (test mode) |
+|---|---|
+| Monthly | THB 59 |
+| Yearly | THB 590 |
+
+A failed renewal has a **7-day grace period** before the subscription expires.
 
 ## Daily notification
 
 The paid subscription only makes sense if members get something new every day.
 
-- **What:** the lucky and unlucky colours for today, based on the member's birth weekday
+- **What:** today's lucky colour, and the colour the member should avoid
+  (see [Lucky colour of the day](#lucky-colour-of-the-day))
 - **When:** the same time for everyone, **06:00 Asia/Bangkok**
 - **Channels:** set per member: in-app local notification, LINE, or both
+  - **In-app:** scheduled on the device on mobile, with 7 days of messages loaded ahead.
+    On desktop, the message is shown while the app is open.
+  - **LINE:** the member links their LINE account by typing a one-time code from the app into the
+    chat with the Fortune LINE Official Account. There is no LINE sign-in in the MVP.
 - **Language:** follows the member's language setting (th / en)
 
 Design details: [Background jobs](03-background-jobs.md).
@@ -68,18 +124,26 @@ Design details: [Background jobs](03-background-jobs.md).
 ## Content
 
 - Readings come from **traditional texts**, not AI-generated text ([ADR 0012](adr/0012-readings-from-traditional-texts.md)).
+- Claude drafts the text from **named public-domain texts**, and the project owner reviews every
+  piece before it is merged. The app calls no AI at runtime.
+- **Tarot's** main source is A. E. Waite, *The Pictorial Key to the Tarot*. Every other system names
+  its source text before its work starts.
 - Content is stored as **data** (seed files and database tables with `th` and `en` columns), never hardcoded.
 - Text is **rewritten in our own words** from public-domain sources, so it does not copy modern
   copyrighted books or translations.
+- **Tarot card art** comes from scans of the public-domain **1909** deck, with the source credited.
+  The 1971 U.S. Games Systems edition is never used, and the app does not use the name "Rider-Waite".
 - Every reading is labelled **"for entertainment purposes"**.
 
 ## Platforms
 
 | Platform | Distribution |
 |---|---|
-| Windows, macOS | Installer on GitHub Releases |
+| Windows | Installer on GitHub Releases |
+| macOS | Installer on GitHub Releases, built on GitHub Actions. Not tested on a real machine. |
 | Android | APK on GitHub Releases |
-| iOS | Runs on a personal device via Xcode. Shown in the demo video (no paid Apple Developer account) |
+
+iOS is not part of the MVP: building and running it needs a Mac.
 
 ## MVP scope
 
@@ -87,20 +151,22 @@ Design details: [Background jobs](03-background-jobs.md).
 |---|---|
 | Free systems | Tarot, Omikuji |
 | Member systems | Lucky colour, Mahathaksa, Saju |
-| Accounts | Sign-up, sign-in, refresh tokens, profile with birth data |
+| Accounts | Sign-up, sign-in, refresh tokens, profile with birth data, LINE account linking |
 | Subscriptions | Monthly/yearly plans, Stripe Checkout, webhooks, renew/cancel/expire |
 | Notifications | Daily lucky colour: local notification + LINE |
 | i18n | Thai and English throughout the app and notifications |
-| Quality | Unit and integration tests, CI, static analysis, demo video |
+| Quality | Unit and integration tests, CI, static analysis, demo video (Windows and Android) |
 
 ## Out of scope
 
 - Real payments or app-store distribution
-- AI-generated interpretations
+- AI-generated interpretations at runtime
+- iOS (no Mac to build or test on)
+- Email confirmation and password reset (no email service in the free stack)
+- LINE sign-in (LINE is used for notifications only, linked by a one-time code)
 - Web version (the code can be reused later, see [ADR 0003](adr/0003-tauri-for-desktop-and-mobile.md))
 
 ## Open questions
 
 - Source text and rules for **Set Phra Chom Klao (เศษพระจอมเกล้า)**
-- Display prices for the monthly and yearly plans (test mode only)
-- Any daily limit on free draws
+- When **Wednesday night (Rahu)** starts, to be confirmed from the source text before birth weekdays are implemented

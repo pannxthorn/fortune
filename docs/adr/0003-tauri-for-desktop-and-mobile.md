@@ -1,20 +1,27 @@
 # ADR 0003 — Tauri 2 + Angular for desktop and mobile
 
-**Status:** Accepted · 2026-12
+**Status:** Accepted · 2026-12 (revised 2026-12-28)
 
 ## Context
-The app must install on Windows, macOS, Android and iOS. I want one UI codebase.
+The app must install on Windows, macOS and Android. I want one UI codebase.
+There is no Mac available to build or test iOS.
 My earlier projects use Blazor Server.
 
 ## Decision
-Build the UI in **Angular**, and package it with **Tauri 2** for all four platforms.
+Build the UI in **Angular**, and package it with **Tauri 2** for Windows, macOS and Android.
 Rust is used only for OS integration: local notifications, secure token storage and deep links.
+
+- **iOS is not part of the MVP** or the demo.
+- The **macOS** installer is built on GitHub Actions and has not been tested on a real machine.
+- **Local notifications** are scheduled on the device only on mobile, with 7 days of messages loaded
+  ahead. The desktop notification plugin shows a notification immediately and cannot schedule one, so
+  on desktop the day's message is shown while the app is open.
 
 ## Consequences
 
 **Positive**
 
-- One codebase for four platforms, and Rust experience to show
+- One codebase for three platforms, and Rust experience to show
 - Small installers compared with Electron
 - The Angular code can later be deployed as a web app as well
 - No real sales, so app-store in-app purchase rules do not apply
@@ -23,7 +30,9 @@ Rust is used only for OS integration: local notifications, secure token storage 
 
 - The Tauri mobile plugin ecosystem is younger. Remote push is avoided: daily notifications
   use local scheduling and LINE instead.
-- iOS distribution needs a paid Apple Developer account, so iOS is shown in a demo video
+- Desktop users only see the in-app daily message while the app is open; LINE covers the rest
+- iOS is left out, although the same code could target it later with a Mac and an Apple Developer account
+- The macOS build is not verified on real hardware
 
 ## Alternatives considered
 - **Blazor Server** (used in both earlier projects): needs a constant SignalR connection, does not
