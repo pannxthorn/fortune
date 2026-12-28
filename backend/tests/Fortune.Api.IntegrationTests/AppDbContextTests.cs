@@ -16,6 +16,7 @@ public sealed class AppDbContextTests(FortuneApiFactory factory)
         var pending = await database.GetPendingMigrationsAsync(TestContext.Current.CancellationToken);
 
         applied.ShouldContain(migration => migration.EndsWith("_CreateModuleSchemas", StringComparison.Ordinal));
+        applied.ShouldContain(migration => migration.EndsWith("_AddTarotCardMeanings", StringComparison.Ordinal));
         pending.ShouldBeEmpty();
     }
 

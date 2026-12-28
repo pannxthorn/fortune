@@ -1,5 +1,6 @@
 using Dapper;
 using Fortune.Application.Persistence;
+using Fortune.Infrastructure.Persistence.Seeding;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using Npgsql;
@@ -18,7 +19,8 @@ public static class PersistenceServiceCollectionExtensions
         services.AddNpgsqlDataSource(connectionString);
         services.AddDbContext<AppDbContext>((provider, options) => options
             .UseNpgsql(provider.GetRequiredService<NpgsqlDataSource>())
-            .UseSnakeCaseNamingConvention());
+            .UseSnakeCaseNamingConvention()
+            .UseContentSeeding());
         services.AddScoped<IAppDbContext>(provider => provider.GetRequiredService<AppDbContext>());
         services.AddScoped<IReadDbConnection, ReadDbConnection>();
 

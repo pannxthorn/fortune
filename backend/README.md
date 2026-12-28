@@ -24,6 +24,8 @@ dotnet ef database update --project src/Fortune.Infrastructure --startup-project
 
 `dotnet restore` is needed on a fresh clone, otherwise `dotnet ef` fails with NETSDK1004.
 
+`dotnet ef database update` also loads the reading texts from the content files (see below).
+
 PostgreSQL listens on `127.0.0.1:5432` only, so other machines on the network cannot connect.
 The password in `compose.dev.yaml` and `src/Fortune.Api/appsettings.Development.json` is a local
 development default, not a real secret.
@@ -56,6 +58,14 @@ and do not use the one above.
 cd backend
 dotnet test --solution Fortune.slnx
 ```
+
+## Change the reading texts
+
+Reading texts are JSON files in the repository, such as
+`src/Fortune.Infrastructure/Divination/Tarot/Content/major-arcana.json`. After you edit one, run
+`dotnet ef database update` again (as above). It adds, updates and removes rows until the tables match
+the files, even when there is no new migration. If a text is missing Thai or English, or a card code is
+wrong, it stops and lists the problems.
 
 ## Add a migration
 

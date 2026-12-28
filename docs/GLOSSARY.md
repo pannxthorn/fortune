@@ -34,5 +34,6 @@ Add a row here before you introduce a new term.
 | รูปแบบการวางไพ่ | `TarotSpread` | One card, or three cards (past, present, future) |
 | ตำแหน่งไพ่ | `SpreadPosition` | The place of a card in a spread: `Only`, `Past`, `Present`, `Future` |
 | หัวกลับ | `Reversed` | A tarot card drawn upside down |
+| ความหมายไพ่ | `TarotCardMeaning` | The fixed reading text for one card in one orientation, in Thai and English |
 | สมาชิก | `Member` | A user with an active subscription |
 | แพ็กเกจ | `Plan` | A monthly or yearly subscription plan |

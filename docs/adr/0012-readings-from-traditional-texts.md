@@ -26,6 +26,11 @@ words from public-domain sources.
     clash is the Sri colour, both from Mahathaksa. The actual texts are checked before the lucky-colour
     backend is built; no colour table is written from memory.
   - Every other system names its source text before its work starts.
+- **Stored as reviewed data.** Content lives in JSON files in the repository, so every change is
+  reviewed in a pull request, and EF Core seeding copies it into the database. Each text names its
+  source, and a check stops the seeding when a text is missing Thai or English
+  ([Architecture: Data](../02-architecture.md#data)). Tarot files also quote Waite's original words
+  beside each reading, so a reviewer can compare the two.
 - **Tarot art** comes from scans of the public-domain **1909** deck, with the source credited.
   The 1971 U.S. Games Systems edition is never used, and the app does not use the name "Rider-Waite".
 

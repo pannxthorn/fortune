@@ -8,6 +8,11 @@
   </ItemGroup>
 
   <ItemGroup>
+    <!-- Reading texts. Embedded, so the API and worker find them without any file path. -->
+    <EmbeddedResource Include="Divination/Tarot/Content/*.json" LogicalName="Fortune.Content.Tarot.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="../Fortune.Application/Fortune.Application.csproj" />
   </ItemGroup>
 
