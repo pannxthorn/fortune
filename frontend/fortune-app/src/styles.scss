@@ -1,0 +1,28 @@
+@use '@angular/material' as mat;
+
+// System fonts only: the app is packaged for offline use, so it cannot load web fonts from a CDN.
+// The Thai fonts are listed first because many Latin system fonts have no Thai glyphs.
+$font-family: 'Noto Sans Thai UI', 'Leelawadee UI', Thonburi, system-ui, sans-serif;
+
+html {
+  height: 100%;
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$violet-palette,
+        tertiary: mat.$magenta-palette,
+      ),
+      typography: $font-family,
+      density: 0,
+    )
+  );
+}
+
+body {
+  color-scheme: light;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  font: var(--mat-sys-body-medium);
+  margin: 0;
+  height: 100%;
+}
