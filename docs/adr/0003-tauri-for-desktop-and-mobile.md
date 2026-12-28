@@ -21,6 +21,10 @@ Rust is used only for OS integration: local notifications, secure token storage 
   same as opening the app: running it on a real Windows machine stays a manual check.
 - The webview has a strict content security policy from the start (see
   [Architecture](../02-architecture.md#frontend)), so later PRs open only the addresses they need.
+- The API allows cross-origin calls only from the origins Tauri serves the app from:
+  `http://tauri.localhost` (Windows, Android) and `tauri://localhost` (macOS, Linux), plus the
+  Angular dev server `http://localhost:4200` in Development
+  ([Architecture: CORS](../02-architecture.md#cors)).
 
 ## Consequences
 

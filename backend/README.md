@@ -49,6 +49,27 @@ The API listens on `http://localhost:5299`. In Development, the Scalar UI is at
 <http://localhost:5299/scalar> and the OpenAPI document at <http://localhost:5299/openapi/v1.json>.
 Rate limits are in the `RateLimiting` section of `src/Fortune.Api/appsettings.json`.
 
+### Try a tarot draw
+
+No sign-in is needed. In PowerShell, with the API running:
+
+```powershell
+$body = '{ "spread": "three_cards" }'
+Invoke-RestMethod -Method Post -Uri http://localhost:5299/api/divination/tarot/draws `
+  -ContentType 'application/json' -Headers @{ 'Accept-Language' = 'th' } -Body $body |
+  ConvertTo-Json -Depth 3
+```
+
+Use `one_card` for a single card and `en` for English. On Linux:
+
+```bash
+curl -s -X POST http://localhost:5299/api/divination/tarot/draws \
+  -H 'Content-Type: application/json' -H 'Accept-Language: en' -d '{ "spread": "one_card" }'
+```
+
+You can also send it from the Scalar UI. The request and answer are described in
+[docs/02-architecture.md](../docs/02-architecture.md#tarot-draw).
+
 ## Run the tests
 
 Docker must be running. The integration tests start their own PostgreSQL container with Testcontainers

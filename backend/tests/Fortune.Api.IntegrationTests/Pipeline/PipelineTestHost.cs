@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.Hosting;
 
 namespace Fortune.Api.IntegrationTests.Pipeline;
 
@@ -37,6 +38,11 @@ internal sealed class PipelineTestHost : IAsyncDisposable
         builder.WebHost.UseTestServer();
         builder.Configuration.AddInMemoryCollection(settings ?? []);
         builder.Services.AddApiPipeline(builder.Configuration);
+
+        // Mediator registers every handler of the Application assembly, but this host has no database or module
+        // services, so Development's check that all of them can be built would fail. FortuneApiFactory runs the
+        // real app in Development, where that check still applies.
+        builder.Host.UseDefaultServiceProvider(options => options.ValidateOnBuild = false);
 
         var app = builder.Build();
         app.UseApiPipeline();
