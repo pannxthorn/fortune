@@ -1,0 +1,335 @@
+{
+  "source": "A. E. Waite, The Pictorial Key to the Tarot (1911), Part III, section 3: The Greater Arcana and their Divinatory Meanings",
+  "cards": [
+    {
+      "code": "the_fool",
+      "waite": {
+        "upright": "Folly, mania, extravagance, intoxication, delirium, frenzy, bewrayment.",
+        "reversed": "Negligence, absence, distribution, carelessness, apathy, nullity, vanity."
+      },
+      "upright": {
+        "en": "A warning against folly and excess. You may be tempted to act on impulse, spend too freely or get carried away by excitement, and a careless word could give away more than you meant. Enjoy the moment, but keep your feet on the ground.",
+        "th": "ไพ่ใบนี้เตือนเรื่องความเขลาและความเกินพอดี คุณอาจอยากทำตามแรงกระตุ้น ใช้จ่ายเกินตัว หรือตื่นเต้นจนลืมตัว และอาจเผลอพูดเรื่องที่ไม่ควรพูดออกไป สนุกกับช่วงเวลานี้ได้ แต่อย่าลืมตั้งสติ"
+      },
+      "reversed": {
+        "en": "Negligence and apathy. Something may slip away because your attention is elsewhere, or effort spread too thin may come to nothing. Beware of vanity, and turn back to what you have been putting off.",
+        "th": "ความประมาทและความเฉยชา บางสิ่งอาจหลุดมือเพราะใจไปอยู่ที่อื่น หรือการทำหลายอย่างพร้อมกันอาจทำให้ไม่มีอะไรสำเร็จ ระวังความหลงตัวเอง และหันกลับมาใส่ใจเรื่องที่ผัดไว้"
+      }
+    },
+    {
+      "code": "the_magician",
+      "waite": {
+        "upright": "Skill, diplomacy, address, subtlety; sickness, pain, loss, disaster, snares of enemies; self-confidence, will; the Querent, if male.",
+        "reversed": "Physician, Magus, mental disease, disgrace, disquiet."
+      },
+      "upright": {
+        "en": "Skill, tact and self-confidence are on your side. You have the will to shape events and the finesse to handle people well. The same card also warns of snares set by rivals, and of loss or ill health if you push too hard, so use your talents with care.",
+        "th": "ทักษะ ไหวพริบ และความมั่นใจอยู่ข้างคุณ คุณมีพลังใจที่จะกำหนดทิศทางของเรื่องต่าง ๆ และมีชั้นเชิงในการรับมือกับผู้คน แต่ไพ่ใบนี้ก็เตือนถึงกับดักจากคู่แข่ง รวมถึงความสูญเสียหรือสุขภาพที่ทรุดลงหากหักโหมเกินไป จงใช้ความสามารถอย่างระมัดระวัง"
+      },
+      "reversed": {
+        "en": "A time of unease and restless thoughts. Worry may cloud your judgement, and a misstep could bring embarrassment. Seek advice from someone skilled, such as a doctor or a trusted expert, and give your mind room to rest.",
+        "th": "ช่วงนี้ใจไม่สงบและความคิดวุ่นวาย ความกังวลอาจบดบังวิจารณญาณ และก้าวพลาดเพียงนิดอาจทำให้เสียหน้า ลองขอคำแนะนำจากผู้ที่มีความรู้ เช่น แพทย์หรือผู้เชี่ยวชาญที่ไว้ใจได้ และให้ใจได้พักบ้าง"
+      }
+    },
+    {
+      "code": "the_high_priestess",
+      "waite": {
+        "upright": "Secrets, mystery, the future as yet unrevealed; the woman who interests the Querent, if male; the Querent herself, if female; silence, tenacity; mystery, wisdom, science.",
+        "reversed": "Passion, moral or physical ardour, conceit, surface knowledge."
+      },
+      "upright": {
+        "en": "Secrets and mysteries surround you, and the future has not yet shown its hand. This is a time for silence, patience and quiet study rather than action. Knowledge you gain now, and the wisdom to keep it to yourself, will serve you well.",
+        "th": "ความลับและเรื่องลึกลับอยู่รอบตัวคุณ และอนาคตยังไม่เผยให้เห็น ช่วงนี้เหมาะกับความเงียบ ความอดทน และการศึกษาอย่างสงบมากกว่าการลงมือทำ ความรู้ที่ได้ในตอนนี้ และปัญญาที่จะเก็บไว้กับตัว จะเป็นประโยชน์กับคุณ"
+      },
+      "reversed": {
+        "en": "Strong passions, of the heart or the body, may run ahead of good sense. Beware of conceit and of judging from surface knowledge alone. Take time to look deeper before you commit.",
+        "th": "อารมณ์รักใคร่ที่รุนแรง ทั้งทางใจและทางกาย อาจอยู่เหนือเหตุผล ระวังความถือดี และการตัดสินจากความรู้เพียงผิวเผิน ใช้เวลามองให้ลึกก่อนตัดสินใจผูกมัด"
+      }
+    },
+    {
+      "code": "the_empress",
+      "waite": {
+        "upright": "Fruitfulness, action, initiative, length of days; the unknown, clandestine; also difficulty, doubt, ignorance.",
+        "reversed": "Light, truth, the unravelling of involved matters, public rejoicings; according to another reading, vacillation."
+      },
+      "upright": {
+        "en": "A fruitful time for action and new initiatives, and a sign of long life. Some matters are still hidden or unknown, and doubt may slow you down at first. Keep going, and what you plant now can flourish.",
+        "th": "ช่วงเวลาที่อุดมสมบูรณ์สำหรับการลงมือทำและริเริ่มสิ่งใหม่ และเป็นลางบอกอายุยืนยาว บางเรื่องยังซ่อนอยู่หรือยังไม่รู้แน่ชัด และความลังเลอาจทำให้ช้าลงในช่วงแรก เดินหน้าต่อไป แล้วสิ่งที่คุณหว่านไว้ตอนนี้จะงอกงาม"
+      },
+      "reversed": {
+        "en": "The truth comes to light and tangled matters start to unravel. There may be good news worth celebrating with others. Another reading warns of wavering, so once things are clear, make up your mind.",
+        "th": "ความจริงปรากฏ และเรื่องที่ยุ่งเหยิงเริ่มคลี่คลาย อาจมีข่าวดีที่น่าฉลองร่วมกับผู้อื่น อีกความหมายหนึ่งเตือนถึงความโลเล เมื่อทุกอย่างชัดเจนแล้วจงตัดสินใจให้เด็ดขาด"
+      }
+    },
+    {
+      "code": "the_emperor",
+      "waite": {
+        "upright": "Stability, power, protection, realization; a great person; aid, reason, conviction; also authority and will.",
+        "reversed": "Benevolence, compassion, credit; also confusion to enemies, obstruction, immaturity."
+      },
+      "upright": {
+        "en": "Stability, protection and plans brought to reality. Reason and firm conviction carry you forward, and an influential person may offer support. Lead with authority and a steady will.",
+        "th": "ความมั่นคง การคุ้มครอง และแผนการที่กลายเป็นจริง เหตุผลและความเชื่อมั่นอันแน่วแน่พาคุณก้าวไปข้างหน้า และผู้มีอำนาจบารมีอาจยื่นมือช่วย จงนำด้วยความเด็ดขาดและความตั้งใจที่มั่นคง"
+      },
+      "reversed": {
+        "en": "Kindness and compassion win you goodwill and the trust of others, and those who oppose you may lose their footing. Watch for obstacles, though, and for choices made too hastily or immaturely.",
+        "th": "ความเมตตาและความเห็นอกเห็นใจทำให้คุณได้รับไมตรีและความเชื่อถือจากผู้อื่น และฝ่ายตรงข้ามอาจเสียหลัก แต่ระวังอุปสรรคที่ขวางทาง และการตัดสินใจที่รีบร้อนหรือขาดวุฒิภาวะ"
+      }
+    },
+    {
+      "code": "the_hierophant",
+      "waite": {
+        "upright": "Marriage, alliance, captivity, servitude; by another account, mercy and goodness; inspiration; the man to whom the Querent has recourse.",
+        "reversed": "Society, good understanding, concord, overkindness, weakness."
+      },
+      "upright": {
+        "en": "A card of alliances and commitments, such as marriage, partnership or a binding agreement, which bring duties and limits as well as support. Mercy, goodness and inspiration are near, and there is someone you can turn to for guidance.",
+        "th": "ไพ่แห่งพันธมิตรและการผูกพัน เช่น การแต่งงาน การเป็นหุ้นส่วน หรือข้อตกลงที่มีผลผูกมัด ซึ่งนำมาทั้งการสนับสนุน หน้าที่ และข้อจำกัด ความเมตตา ความดีงาม และแรงบันดาลใจอยู่ใกล้ตัว และมีคนที่คุณพึ่งพาและขอคำแนะนำได้"
+      },
+      "reversed": {
+        "en": "Good company, mutual understanding and harmony with those around you. Be careful not to be too kind for your own good: giving in to everyone can turn into weakness.",
+        "th": "มิตรภาพที่ดี ความเข้าใจกัน และความปรองดองกับคนรอบข้าง แต่ระวังการใจดีจนเกินไป เพราะการยอมทุกคนอาจกลายเป็นความอ่อนแอ"
+      }
+    },
+    {
+      "code": "the_lovers",
+      "waite": {
+        "upright": "Attraction, love, beauty, trials overcome.",
+        "reversed": "Failure, foolish designs. Another account speaks of marriage frustrated and contrarieties of all kinds."
+      },
+      "upright": {
+        "en": "Attraction, love and beauty. A relationship deepens or begins, and trials that once stood in your way can be overcome.",
+        "th": "แรงดึงดูด ความรัก และความงาม ความสัมพันธ์อาจลึกซึ้งขึ้นหรือเริ่มต้นใหม่ และบททดสอบที่เคยขวางทางจะผ่านพ้นไปได้"
+      },
+      "reversed": {
+        "en": "Plans made without thought are likely to fail. Another reading speaks of a marriage or partnership that is blocked, and of setbacks of every kind. Look again at what you are hoping for, and drop schemes that do not stand up to common sense.",
+        "th": "แผนที่วางไว้โดยไม่ไตร่ตรองมีแนวโน้มจะล้มเหลว อีกความหมายหนึ่งกล่าวถึงการแต่งงานหรือความสัมพันธ์ที่ติดขัด และอุปสรรคนานาประการ ลองทบทวนสิ่งที่คุณหวัง และเลิกแผนการที่ไม่สมเหตุสมผล"
+      }
+    },
+    {
+      "code": "the_chariot",
+      "waite": {
+        "upright": "Succour, providence also war, triumph, presumption, vengeance, trouble.",
+        "reversed": "Riot, quarrel, dispute, litigation, defeat."
+      },
+      "upright": {
+        "en": "Help arrives when you need it, and you are driving toward victory. The road may bring conflict and trouble, so keep your pride and any wish for revenge in check, and the triumph will be yours.",
+        "th": "ความช่วยเหลือมาถึงในยามที่ต้องการ และคุณกำลังมุ่งสู่ชัยชนะ เส้นทางนี้อาจมีการปะทะและปัญหา อย่าให้ความทะนงตนหรือความอยากเอาคืนครอบงำ แล้วชัยชนะจะเป็นของคุณ"
+      },
+      "reversed": {
+        "en": "Quarrels and disputes are in the air, and a disagreement could turn into a formal or legal fight. Pushing harder now risks defeat, so look for a calmer way through.",
+        "th": "มีเค้าการทะเลาะและข้อพิพาท ความขัดแย้งอาจลุกลามเป็นเรื่องใหญ่หรือถึงขั้นฟ้องร้อง ถ้าดันทุรังตอนนี้อาจพ่ายแพ้ ลองหาทางออกอย่างใจเย็น"
+      }
+    },
+    {
+      "code": "strength",
+      "waite": {
+        "upright": "Power, energy, action, courage, magnanimity; also complete success and honours.",
+        "reversed": "Despotism, abuse if power, weakness, discord, sometimes even disgrace."
+      },
+      "upright": {
+        "en": "Energy, courage and the strength to act. Meet challenges with a generous heart rather than force, and complete success and honours can follow.",
+        "th": "พลัง ความกล้าหาญ และกำลังที่จะลงมือทำ จงรับมือกับความท้าทายด้วยน้ำใจที่กว้างขวางมากกว่าการใช้กำลัง แล้วความสำเร็จอย่างสมบูรณ์และเกียรติยศจะตามมา"
+      },
+      "reversed": {
+        "en": "Power used badly, or a lack of strength when it is needed. Bossing others around, or giving way too easily, can lead to discord and at worst to disgrace. Look for balance.",
+        "th": "อำนาจที่ถูกใช้ผิดทาง หรือความอ่อนแอในยามที่ต้องเข้มแข็ง การกดขี่ผู้อื่นหรือการยอมคนง่ายเกินไปอาจนำไปสู่ความบาดหมาง และร้ายที่สุดคือความเสื่อมเสีย จงหาจุดสมดุล"
+      }
+    },
+    {
+      "code": "the_hermit",
+      "waite": {
+        "upright": "Prudence, circumspection; also and especially treason, dissimulation, roguery, corruption.",
+        "reversed": "Concealment, disguise, policy, fear, unreasoned caution."
+      },
+      "upright": {
+        "en": "A time to be prudent and weigh every step. Above all, be wary of betrayal and pretence: someone may not be what they seem, and dishonest dealings may be close by.",
+        "th": "ช่วงนี้ต้องรอบคอบและคิดให้ดีทุกก้าว เหนือสิ่งอื่นใด จงระวังการทรยศและการเสแสร้ง บางคนอาจไม่ได้เป็นอย่างที่เห็น และการกระทำที่ไม่ซื่อตรงอาจอยู่ใกล้ตัว"
+      },
+      "reversed": {
+        "en": "Something is being hidden or disguised, perhaps by you. Tactics and caution have their place, but fear without reason may hold you back more than any real danger.",
+        "th": "มีบางสิ่งถูกปิดบังหรืออำพราง และคุณเองอาจเป็นคนปิดบัง การวางแผนอย่างแยบยลและความระวังตัวมีประโยชน์ แต่ความกลัวที่ไม่มีเหตุผลอาจรั้งคุณไว้มากกว่าอันตรายที่มีอยู่จริง"
+      }
+    },
+    {
+      "code": "wheel_of_fortune",
+      "waite": {
+        "upright": "Destiny, fortune, success, elevation, luck, felicity.",
+        "reversed": "Increase, abundance, superfluity."
+      },
+      "upright": {
+        "en": "The wheel turns in your favour. Luck, success and a rise in standing are possible, and fate seems ready to bring you happiness.",
+        "th": "วงล้อหมุนมาเข้าทางคุณ โชคลาภ ความสำเร็จ และการเลื่อนขั้นอาจมาถึง และโชคชะตาดูพร้อมจะมอบความสุขให้"
+      },
+      "reversed": {
+        "en": "Gains and abundance continue, perhaps more than you need. Enjoy the plenty, but beware of excess and of things piling up beyond what is useful.",
+        "th": "ผลกำไรและความอุดมสมบูรณ์ยังคงอยู่ อาจมากเกินกว่าที่ต้องการด้วยซ้ำ สนุกกับความมั่งคั่งได้ แต่ระวังความฟุ่มเฟือย และสิ่งที่พอกพูนจนเกินประโยชน์"
+      }
+    },
+    {
+      "code": "justice",
+      "waite": {
+        "upright": "Equity, rightness, probity, executive; triumph of the deserving side in law.",
+        "reversed": "Law in all its departments, legal complications, bigotry, bias, excessive severity."
+      },
+      "upright": {
+        "en": "Fairness, honesty and doing what is right. Decisions are made and carried out, and in a dispute or legal matter the side that deserves to win should prevail.",
+        "th": "ความเป็นธรรม ความซื่อตรง และการทำสิ่งที่ถูกต้อง จะมีการตัดสินใจและลงมือทำตามนั้น ส่วนในข้อพิพาทหรือเรื่องทางกฎหมาย ฝ่ายที่สมควรชนะจะเป็นฝ่ายชนะ"
+      },
+      "reversed": {
+        "en": "Rules, paperwork and legal complications weigh on you. Watch for bias and narrow thinking, in others and in yourself, and avoid judging too harshly.",
+        "th": "เรื่องกฎระเบียบ เอกสาร และความยุ่งยากทางกฎหมายรุมเร้า ระวังอคติและความคิดคับแคบ ทั้งของผู้อื่นและของตัวเอง และอย่าตัดสินอย่างรุนแรงเกินไป"
+      }
+    },
+    {
+      "code": "the_hanged_man",
+      "waite": {
+        "upright": "Wisdom, circumspection, discernment, trials, sacrifice, intuition, divination, prophecy.",
+        "reversed": "Selfishness, the crowd, body politic."
+      },
+      "upright": {
+        "en": "Wisdom grows through trials and sacrifice. Pause, look at things from a new angle and trust your intuition, which may now see further than reason alone.",
+        "th": "ปัญญาเติบโตผ่านบททดสอบและการเสียสละ หยุดพัก มองสิ่งต่าง ๆ จากมุมใหม่ และเชื่อในสัญชาตญาณ ซึ่งตอนนี้อาจมองได้ไกลกว่าการใช้เหตุผลอย่างเดียว"
+      },
+      "reversed": {
+        "en": "Selfishness, your own or other people's, gets in the way. You may feel pulled along by the crowd or by public opinion; ask yourself whether that direction is really yours.",
+        "th": "ความเห็นแก่ตัว ทั้งของคุณเองหรือของผู้อื่น กำลังขวางทาง คุณอาจรู้สึกถูกฝูงชนหรือกระแสสังคมพาไป ลองถามตัวเองว่าทิศทางนั้นเป็นของคุณจริงหรือไม่"
+      }
+    },
+    {
+      "code": "death",
+      "waite": {
+        "upright": "End, mortality, destruction, corruption also, for a man, the loss of a benefactor for a woman, many contrarieties; for a maid, failure of marriage projects.",
+        "reversed": "Inertia, sleep, lethargy, petrifaction, somnambulism; hope destroyed."
+      },
+      "upright": {
+        "en": "Something is coming to an end. A plan, a relationship or someone who supported you may fall away, and setbacks can pile up. Accepting the ending is easier than holding on to what is already lost.",
+        "th": "บางสิ่งกำลังสิ้นสุดลง แผนการ ความสัมพันธ์ หรือผู้ที่เคยสนับสนุนคุณอาจหายไป และอุปสรรคอาจถาโถมเข้ามา ยอมรับการจากลาดีกว่ายื้อสิ่งที่เสียไปแล้ว"
+      },
+      "reversed": {
+        "en": "Everything seems stuck. Lethargy and a dreamlike drifting keep you from moving, and a hope you held may fade. Wake up to where you really stand.",
+        "th": "ทุกอย่างดูเหมือนหยุดนิ่ง ความเฉื่อยชาและการล่องลอยราวกับฝันทำให้คุณไม่ขยับไปไหน และความหวังที่เคยมีอาจเลือนหายไป ถึงเวลาตื่นมามองความจริงว่าตอนนี้คุณอยู่ตรงไหน"
+      }
+    },
+    {
+      "code": "temperance",
+      "waite": {
+        "upright": "Economy, moderation, frugality, management, accommodation.",
+        "reversed": "Things connected with churches, religions, sects, the priesthood, sometimes even the priest who will marry the Querent; also disunion, unfortunate combinations, competing interests."
+      },
+      "upright": {
+        "en": "Moderation and good management bring results. Spend carefully, find the middle way and be willing to adapt to others.",
+        "th": "ความพอดีและการจัดการที่ดีนำมาซึ่งผลลัพธ์ ใช้จ่ายอย่างระมัดระวัง หาทางสายกลาง และพร้อมปรับตัวเข้าหาผู้อื่น"
+      },
+      "reversed": {
+        "en": "Matters of faith, religious groups or a religious ceremony such as a wedding may play a part. Watch for disunity, bad partnerships and interests that pull against each other.",
+        "th": "เรื่องศาสนา กลุ่มความเชื่อ หรือพิธีทางศาสนาอย่างงานแต่งงานอาจเข้ามาเกี่ยวข้อง ระวังความแตกแยก การร่วมมือที่ไม่เป็นผลดี และผลประโยชน์ที่ขัดกัน"
+      }
+    },
+    {
+      "code": "the_devil",
+      "waite": {
+        "upright": "Ravage, violence, vehemence, extraordinary efforts, force, fatality; that which is predestined but is not for this reason evil.",
+        "reversed": "Evil fatality, weakness, pettiness, blindness."
+      },
+      "upright": {
+        "en": "Powerful forces are at work: vehemence, force and extraordinary effort. Some things feel fated, but what is destined is not evil for that reason alone. Use your strength with control.",
+        "th": "มีพลังรุนแรงเข้ามาเกี่ยวข้อง ทั้งความเกรี้ยวกราด การใช้กำลัง และความพยายามอย่างหนัก บางเรื่องดูเหมือนถูกลิขิตไว้แล้ว แต่สิ่งที่ถูกลิขิตไม่ได้หมายความว่าเลวร้ายเสมอไป จงใช้พลังของคุณอย่างมีสติ"
+      },
+      "reversed": {
+        "en": "A turn of fate that feels unkind. Weakness, pettiness and a refusal to see clearly make things worse; open your eyes to what is really happening.",
+        "th": "ชะตาที่ดูไม่เป็นใจ ความอ่อนแอ ความใจแคบ และการมองไม่เห็นความจริงทำให้เรื่องแย่ลง จงมองสิ่งที่เกิดขึ้นตามความเป็นจริง"
+      }
+    },
+    {
+      "code": "the_tower",
+      "waite": {
+        "upright": "Misery, distress, indigence, adversity, calamity, disgrace, deception, ruin. It is a card in particular of unforeseen catastrophe.",
+        "reversed": "According to one account, the same in a lesser degree also oppression, imprisonment, tyranny."
+      },
+      "upright": {
+        "en": "Sudden upheaval. Plans can collapse without warning, through hardship, money trouble or deception. Prepare for the unexpected, and do not build on foundations you have not checked.",
+        "th": "ความพลิกผันอย่างกะทันหัน แผนการอาจพังลงโดยไม่ทันตั้งตัว จากความลำบาก ปัญหาการเงิน หรือการหลอกลวง เตรียมรับมือกับเรื่องไม่คาดฝัน และอย่าสร้างสิ่งใดบนรากฐานที่ยังไม่ได้ตรวจสอบ"
+      },
+      "reversed": {
+        "en": "Trouble of the same kind, but milder. You may feel hemmed in or pressed down by someone else's control. Look for ways to win back your freedom.",
+        "th": "ปัญหาแบบเดียวกันแต่เบาลง คุณอาจรู้สึกถูกจำกัดหรือถูกกดดันจากการควบคุมของผู้อื่น ลองหาทางทวงอิสรภาพคืนมา"
+      }
+    },
+    {
+      "code": "the_star",
+      "waite": {
+        "upright": "Loss, theft, privation, abandonment; another reading says-hope and bright prospects,",
+        "reversed": "Arrogance, haughtiness, impotence."
+      },
+      "upright": {
+        "en": "This card has two faces. One warns of loss, theft or going without; the other brings hope and bright prospects. Guard what you value, and keep your hope alive.",
+        "th": "ไพ่ใบนี้มีสองด้าน ด้านหนึ่งเตือนถึงการสูญเสีย การถูกขโมย หรือการขาดแคลน อีกด้านหนึ่งนำความหวังและอนาคตที่สดใส ดูแลสิ่งที่มีค่าให้ดี และอย่าทิ้งความหวัง"
+      },
+      "reversed": {
+        "en": "Pride and arrogance get in the way, and you may feel powerless to change things. A humbler approach opens more doors.",
+        "th": "ความหยิ่งยโสและความถือตัวขวางทาง และคุณอาจรู้สึกไร้พลังที่จะเปลี่ยนแปลงอะไร ท่าทีที่ถ่อมตัวจะเปิดโอกาสให้คุณมากกว่า"
+      }
+    },
+    {
+      "code": "the_moon",
+      "waite": {
+        "upright": "Hidden enemies, danger, calumny, darkness, terror, deception, occult forces, error.",
+        "reversed": "Instability, inconstancy, silence, lesser degrees of deception and error."
+      },
+      "upright": {
+        "en": "Things are not as they seem. Hidden enemies, slander and deception may be at work, and fear can lead you into mistakes. Move carefully until you can see clearly.",
+        "th": "สิ่งต่าง ๆ ไม่ได้เป็นอย่างที่เห็น อาจมีศัตรูที่ซ่อนอยู่ คำใส่ร้าย และการหลอกลวง ส่วนความกลัวอาจพาคุณไปสู่ความผิดพลาด ค่อย ๆ ก้าวอย่างระวังจนกว่าจะเห็นทางชัด"
+      },
+      "reversed": {
+        "en": "Moods and plans keep shifting, and someone may go quiet. Deception and mistakes are still possible, but they are smaller than they look.",
+        "th": "อารมณ์และแผนการเปลี่ยนไปมา และบางคนอาจเงียบหายไป การหลอกลวงและความผิดพลาดยังเกิดขึ้นได้ แต่ไม่ร้ายแรงอย่างที่คิด"
+      }
+    },
+    {
+      "code": "the_sun",
+      "waite": {
+        "upright": "Material happiness, fortunate marriage, contentment.",
+        "reversed": "The same in a lesser sense."
+      },
+      "upright": {
+        "en": "Happiness and contentment in everyday life: comfort, good fortune in partnership or marriage, and a sense that things are going well.",
+        "th": "ความสุขและความพอใจในชีวิตประจำวัน ทั้งความสะดวกสบาย โชคดีเรื่องคู่ครองหรือการแต่งงาน และความรู้สึกว่าทุกอย่างกำลังไปได้ดี"
+      },
+      "reversed": {
+        "en": "Happiness and contentment are still present, only in a smaller measure. Appreciate the good things you have.",
+        "th": "ความสุขและความพอใจยังคงอยู่ เพียงแต่น้อยลง จงเห็นคุณค่าของสิ่งดี ๆ ที่มีอยู่"
+      }
+    },
+    {
+      "code": "judgement",
+      "waite": {
+        "upright": "Change of position, renewal, outcome. Another account specifies total loss though lawsuit.",
+        "reversed": "Weakness, pusillanimity, simplicity; also deliberation, decision, sentence."
+      },
+      "upright": {
+        "en": "A change of position, a renewal and an outcome long awaited. Another reading warns of a heavy loss through a lawsuit, so handle legal matters carefully.",
+        "th": "การเปลี่ยนสถานะ การเริ่มต้นใหม่ และผลลัพธ์ที่รอคอยมานาน อีกความหมายหนึ่งเตือนถึงความสูญเสียครั้งใหญ่จากคดีความ จึงควรจัดการเรื่องทางกฎหมายอย่างรอบคอบ"
+      },
+      "reversed": {
+        "en": "Timidity and weakness may hold you back, or you may see a situation too simply. It is also a time for weighing things up and reaching a decision or a verdict.",
+        "th": "ความไม่กล้าและความอ่อนแออาจรั้งคุณไว้ หรือคุณอาจมองสถานการณ์ง่ายเกินไป ช่วงนี้ยังเป็นเวลาชั่งน้ำหนัก ก่อนจะได้ข้อสรุปหรือคำตัดสิน"
+      }
+    },
+    {
+      "code": "the_world",
+      "waite": {
+        "upright": "Assured success, recompense, voyage, route, emigration, flight, change of place.",
+        "reversed": "Inertia, fixity, stagnation, permanence."
+      },
+      "upright": {
+        "en": "Success is assured and your efforts are rewarded. Travel, a move or a change of place may be part of the picture.",
+        "th": "ความสำเร็จแน่นอน และความพยายามของคุณได้รับผลตอบแทน การเดินทาง การย้ายถิ่น หรือการเปลี่ยนที่อยู่อาจรออยู่"
+      },
+      "reversed": {
+        "en": "Things stay as they are. Progress stalls, and what seemed temporary may become permanent. Decide whether that stability is what you want.",
+        "th": "ทุกอย่างคงอยู่อย่างเดิม ความก้าวหน้าหยุดชะงัก และสิ่งที่ดูเหมือนชั่วคราวอาจกลายเป็นถาวร ลองถามตัวเองว่าความนิ่งนี้คือสิ่งที่ต้องการหรือเปล่า"
+      }
+    }
+  ]
+}

@@ -140,6 +140,13 @@ Design details: [Background jobs](03-background-jobs.md).
 - Content is stored as **data** (seed files and database tables with `th` and `en` columns), never hardcoded.
 - Text is **rewritten in our own words** from public-domain sources, so it does not copy modern
   copyrighted books or translations.
+- **Tarot readings** follow Waite's divinatory meanings in *The Pictorial Key to the Tarot*, Part III,
+  section 3, upright and reversed. Each reading is two or three sentences and:
+  - keeps Waite's main meanings, including his second readings ("another account says ..."), and
+    words harsh ones such as sickness, ruin or death as cautions, not predictions;
+  - leaves out Waite's references to the Querent's gender ("if male", "for a maid"), so every reading
+    fits every user;
+  - does not repeat the card's name or orientation, which the app shows next to the text.
 - **Tarot card art** comes from scans of the public-domain **1909** deck, with the source credited.
   The 1971 U.S. Games Systems edition is never used, and the app does not use the name "Rider-Waite".
 - Every reading is labelled **"for entertainment purposes"**.

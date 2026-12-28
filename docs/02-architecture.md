@@ -145,6 +145,20 @@ A transaction wrapper for commands is added with the first command that writes s
   development-only password, bound to `127.0.0.1`. Integration tests start their own PostgreSQL container
   with Testcontainers. Setup steps are in [backend/README.md](../backend/README.md).
 - **Content:** reading texts sit in tables with `text_th` and `text_en` columns, seeded from versioned JSON files.
+  - Each text row names its `source`. Tarot texts are in `divination.tarot_card_meanings`, one row per
+    card code (`TarotCard.Code`, such as `the_fool`) and orientation, with a unique index on the two.
+  - The JSON files live next to the code that reads them, such as
+    `Fortune.Infrastructure/Divination/Tarot/Content/major-arcana.json`, and are embedded in the
+    assembly, so the API and worker need no file path. Each tarot card also keeps Waite's original
+    words under `waite`, for reviewers only; that field is not stored.
+  - EF Core seeding (`UseSeeding` and `UseAsyncSeeding`) runs the seeders after
+    `dotnet ef database update` and `Database.Migrate()`. A seeder makes the table match the files:
+    it adds missing rows, updates changed texts and removes rows that are no longer in the files, so
+    running it again changes nothing. Seeding is skipped while a migration is still pending, such as
+    after `dotnet ef database update <OlderMigration>`, because the content tables may not exist yet.
+  - Before anything is written, the files are checked: every text needs both `th` and `en`, every card
+    code must exist, no card may appear twice, every file names its source, and an unknown JSON
+    property is an error. A problem stops the seeding with a list of what is wrong.
 - **Time:** all timestamps are stored in UTC. "Today" for divination is calculated in `Asia/Bangkok` through `TimeProvider`.
 - **Birth data:** birth date, birth time when known, and the **time zone of the birth place** (needed by Saju).
   The day boundary depends on the system: 06:00 for the Thai systems, 00:00 for Saju
