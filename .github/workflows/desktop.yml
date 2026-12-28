@@ -1,0 +1,57 @@
+name: Desktop
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tauri-windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: frontend/fortune-app
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: frontend/fortune-app/src-tauri
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/fortune-app/package-lock.json
+
+      - name: Rustfmt
+        working-directory: frontend/fortune-app/src-tauri
+        run: cargo fmt --check
+
+      - name: Clippy
+        working-directory: frontend/fortune-app/src-tauri
+        run: cargo clippy --locked --all-targets -- -D warnings
+
+      - run: npm ci
+
+      # Builds the Angular app and a release fortune.exe with it embedded, without an installer
+      # (installers come with the release workflow).
+      - name: Build the desktop app
+        run: npm run tauri -- build --no-bundle
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fortune-windows-exe
+          path: frontend/fortune-app/src-tauri/target/release/fortune.exe
+          retention-days: 7

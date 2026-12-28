@@ -205,7 +205,8 @@ frontend/fortune-app/
 │     ├─ membership/
 │     └─ billing/
 ├─ src/assets/i18n/  th.json, en.json
-└─ src-tauri/        Rust: notification plugin, secure storage, deep links
+└─ src-tauri/        Rust (Tauri 2 shell): window, capabilities, and later the notification,
+                     secure storage and deep link plugins
 ```
 
 - Standalone components, **signals** and `OnPush` change detection, TypeScript `strict`
@@ -218,6 +219,14 @@ frontend/fortune-app/
 - **Local notifications:** on mobile, the app loads the next 7 days of messages and schedules them on
   the device. The desktop notification plugin cannot schedule, so on desktop the day's message is
   shown while the app is open.
+- **Desktop shell:** Tauri 2 loads the built Angular files (`dist/fortune-app/browser`) in the
+  operating system's webview (WebView2 on Windows). `npm run tauri dev` uses the Angular dev server
+  instead. Each plugin, and the permission it needs in `src-tauri/capabilities/`, is added by the PR
+  that first uses it.
+- **Content security policy:** set in `src-tauri/tauri.conf.json`. Scripts, styles, images and fonts
+  may come only from the app itself. `style-src` also allows inline styles, because Angular adds
+  component styles at runtime, so Tauri is told not to add hashes to that directive (a hash would
+  switch inline styles off). `connect-src` gets the API's address in the PR that first calls the API.
 
 ## Testing strategy
 
@@ -236,7 +245,8 @@ GitHub Actions on every push and pull request:
 1. `dotnet format --verify-no-changes`, then build with warnings treated as errors.
    A line-count script checks the file size limits ([Coding standards §14](04-coding-standards.md#14-file-and-function-size)).
 2. Unit and integration tests (Testcontainers runs on the GitHub runner)
-3. `ng lint`, `ng test`, `cargo clippy`, `cargo fmt --check`
+3. `ng lint`, `ng test`, then on a Windows runner `cargo fmt --check`, `cargo clippy` and a release
+   build of the desktop app, uploaded as a workflow artifact for 7 days
 4. On tag: build the Docker images, and build Tauri installers for Windows, macOS and Android into
    GitHub Releases. The macOS installer is built on GitHub Actions and has not been tested on a real machine.
 
