@@ -118,7 +118,8 @@ public static class DivinationErrors
 
 Put DataAnnotations attributes on commands and queries. For a rule across several fields, implement
 `IValidatableObject`. The validation pipeline behaviour checks both before the handler runs.
-On a positional record, add the `property:` target, or the attribute is not checked:
+On a positional record, add the `property:` target, or the attribute is not checked
+(an architecture test catches a missing target):
 
 ```csharp
 public sealed record DrawTarotCommand([property: Range(1, 3)] int CardCount) : ICommand<Result<Reading>>;

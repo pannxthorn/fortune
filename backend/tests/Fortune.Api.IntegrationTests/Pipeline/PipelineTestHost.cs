@@ -6,7 +6,6 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.TestHost;
 using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Hosting;
 
 namespace Fortune.Api.IntegrationTests.Pipeline;
 
@@ -19,6 +18,7 @@ internal sealed class PipelineTestHost : IAsyncDisposable
     public const string Thrown = "/test/throws";
     public const string LanguageEcho = "/test/language";
     public const string AuthLimited = "/test/auth";
+    public const string JsonBody = "/test/body";
 
     private readonly WebApplication _app;
 
@@ -29,9 +29,11 @@ internal sealed class PipelineTestHost : IAsyncDisposable
 
     public static string FailurePath(ErrorType type) => $"/test/failure/{type}";
 
-    public static async Task<PipelineTestHost> StartAsync(IEnumerable<KeyValuePair<string, string?>>? settings = null)
+    public static async Task<PipelineTestHost> StartAsync(
+        IEnumerable<KeyValuePair<string, string?>>? settings = null,
+        string environment = "Production")
     {
-        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = Environments.Production });
+        var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = environment });
         builder.WebHost.UseTestServer();
         builder.Configuration.AddInMemoryCollection(settings ?? []);
         builder.Services.AddApiPipeline(builder.Configuration);
@@ -54,6 +56,8 @@ internal sealed class PipelineTestHost : IAsyncDisposable
         app.MapGet(LanguageEcho, (HttpContext context) => context.GetLanguage().ToCode());
         app.MapGet(AuthLimited, () => "ok").RequireRateLimiting(RateLimitPolicies.Auth);
         app.MapGet("/test/failure/{type}", (ErrorType type) => ((Result)SampleError(type)).ToHttpResult());
+        app.MapGet("/test/query", (int count) => count);
+        app.MapPost(JsonBody, (SampleReading reading) => reading.CardName);
         app.MapGet("/test/ok", () => Result.Ok(new SampleReading("The Sun")).ToHttpResult());
     }
 

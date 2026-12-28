@@ -122,7 +122,8 @@ How the boundaries are kept with one `IAppDbContext` ([ADR 0002](adr/0002-modula
 | Why | Change tracking, transactions, domain rules | Fast SQL with projections straight into DTOs |
 | Example | `StartSubscriptionCommand` | `GetReadingHistoryQuery` |
 
-Every command and query returns `Result` or `Result<T>`. The Mediator pipeline runs these behaviours
+Every command and query returns `Result` or `Result<T>`; an architecture test fails the build otherwise,
+because the behaviours below skip any other response type without an error. The Mediator pipeline runs these behaviours
 in order before the handler:
 
 1. **Logging:** logs the message name, how long it took, and the error code when it failed.
@@ -219,6 +220,8 @@ failed results, validation errors, unknown routes, rate limits and unhandled exc
   `validation_failed`, `not_found`, `too_many_requests`, `internal_error`.
 - **`detail`** is English text for developers. The API does not translate error messages.
 - A validation error (`400`) also has `errors`: messages per field, with field names in camelCase.
+- A request the endpoint cannot bind, such as broken JSON or a value of the wrong type, returns `400`
+  with `code` `bad_request` in every environment (`RouteHandlerOptions.ThrowOnBadRequest` is off).
 - An unhandled exception returns `500` without the exception message or stack trace, in every
   environment. The exception is logged with the same `traceId`.
 
@@ -300,7 +303,7 @@ frontend/fortune-app/
 | Level | Scope | Tools |
 |---|---|---|
 | Unit | Divination algorithms, domain rules. They have no I/O, so they run fast. Saju pillars are compared with a reliable manseryeok (만세력) calendar. | xUnit, Shouldly, `FakeTimeProvider` |
-| Architecture | No module uses another module's entities or schema | xUnit, Mono.Cecil |
+| Architecture | No module uses another module's entities or schema. Every command and query returns `Result`, and validation attributes on positional records use the `property:` target. | xUnit, Mono.Cecil, reflection |
 | Application | Handlers with fake ports | xUnit |
 | Integration | API + real PostgreSQL + Quartz job | WebApplicationFactory, Testcontainers |
 | Frontend | Components and services | Angular testing tools |

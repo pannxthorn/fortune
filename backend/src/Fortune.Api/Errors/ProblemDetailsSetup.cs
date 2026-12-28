@@ -5,12 +5,18 @@ namespace Fortune.Api.Errors;
 /// </summary>
 public static class ProblemDetailsSetup
 {
-    public static IServiceCollection AddProblemDetailsForAllErrors(this IServiceCollection services) =>
-        services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
+    public static IServiceCollection AddProblemDetailsForAllErrors(this IServiceCollection services)
+    {
+        // A request that cannot be bound (broken JSON, a value of the wrong type) is a 400 in every environment.
+        // Development would otherwise throw, and the exception handler would turn it into a 500.
+        services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
+
+        return services.AddProblemDetails(options => options.CustomizeProblemDetails = context =>
         {
             var problem = context.ProblemDetails;
             problem.Extensions.TryAdd(ErrorHttpMapping.CodeExtension, DefaultCodeOf(problem.Status));
         });
+    }
 
     public static IApplicationBuilder UseProblemDetailsForAllErrors(this IApplicationBuilder app)
     {
