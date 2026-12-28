@@ -34,6 +34,19 @@ If PostgreSQL is already installed on Windows, port 5432 is taken. Stop the `pos
 Services, or change the port in `compose.dev.yaml` (the `5432` before the last colon) and in
 `appsettings.Development.json`.
 
+## Run the API
+
+PostgreSQL must be running and the schemas created (see above).
+
+```powershell
+cd backend
+dotnet run --project src/Fortune.Api
+```
+
+The API listens on `http://localhost:5299`. In Development, the Scalar UI is at
+<http://localhost:5299/scalar> and the OpenAPI document at <http://localhost:5299/openapi/v1.json>.
+Rate limits are in the `RateLimiting` section of `src/Fortune.Api/appsettings.json`.
+
 ## Run the tests
 
 Docker must be running. The integration tests start their own PostgreSQL container with Testcontainers

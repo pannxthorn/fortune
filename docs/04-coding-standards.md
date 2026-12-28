@@ -58,9 +58,9 @@ Each function does one thing at one level of abstraction. Use guard clauses inst
 For the size limits, see [14. File and function size](#14-file-and-function-size).
 
 ```csharp
-if (user is null)             return Result.NotFound();
-if (!user.IsActive)           return Result.Forbidden();
-if (!user.HasActivePlan(now)) return Result.SubscriptionRequired();
+if (user is null)             return MembershipErrors.UserNotFound;
+if (!user.IsActive)           return MembershipErrors.UserInactive;
+if (!user.HasActivePlan(now)) return BillingErrors.SubscriptionRequired;
 
 return Result.Ok(reading);
 ```
@@ -99,6 +99,30 @@ A reading that has been calculated never changes.
 |---|---|
 | Expected outcome (not found, subscription expired, invalid input) | `Result` / `Result<T>` |
 | Truly exceptional (database down, bug) | Exception → global handler → ProblemDetails |
+
+`Result`, `Result<T>` and `Error` live in `Fortune.Domain.Common`. An `Error` converts to a failed
+`Result` by itself, so a handler can return it directly:
+
+```csharp
+public static class DivinationErrors
+{
+    public static readonly Error CardNotFound =
+        Error.NotFound("divination.card_not_found", "The card does not exist.");
+}
+```
+
+- Error codes are `module.snake_case`. Clients translate them, so never change a code once it is used.
+- The message is English text for developers. User-facing text comes from Transloco in the app.
+
+### Validation
+
+Put DataAnnotations attributes on commands and queries. For a rule across several fields, implement
+`IValidatableObject`. The validation pipeline behaviour checks both before the handler runs.
+On a positional record, add the `property:` target, or the attribute is not checked:
+
+```csharp
+public sealed record DrawTarotCommand([property: Range(1, 3)] int CardCount) : ICommand<Result<Reading>>;
+```
 
 Nullable reference types are on, and warnings are errors.
 
