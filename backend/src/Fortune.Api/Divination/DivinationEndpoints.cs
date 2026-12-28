@@ -1,5 +1,4 @@
 using Fortune.Api.Errors;
-using Fortune.Api.Localization;
 using Fortune.Application.Divination.Tarot;
 using Fortune.Domain.Divination.Tarot;
 using Mediator;
@@ -22,7 +21,7 @@ public static class DivinationEndpoints
         endpoints.MapPost(TarotDrawsPath, DrawTarotCardsAsync)
             .WithName("DrawTarotCards")
             .WithTags("Divination")
-            .WithSummary("Draws a one-card or three-card spread and returns the readings in the Accept-Language language.")
+            .WithSummary("Draws a one-card or three-card spread and returns the readings in Thai and English.")
             .AllowAnonymous()
             .Produces<TarotReading>()
             .ProducesValidationProblem()
@@ -37,7 +36,7 @@ public static class DivinationEndpoints
         ISender sender,
         CancellationToken cancellationToken)
     {
-        var result = await sender.Send(new DrawTarotCardsQuery(request.Spread, context.GetLanguage()), cancellationToken);
+        var result = await sender.Send(new DrawTarotCardsQuery(request.Spread), cancellationToken);
 
         context.Response.Headers.CacheControl = "no-store";
         return result.ToHttpResult();
