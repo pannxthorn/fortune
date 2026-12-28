@@ -219,3 +219,17 @@ With one use case per handler and one algorithm per class, most files will sit w
 | No emoji | CI script scans source and documentation files (`.cs`, `.ts`, `.html`, `.scss`, `.rs`, `.md`) and fails on any emoji character |
 | Commits | Conventional Commits |
 | CI | GitHub Actions runs everything above on each pull request |
+
+### Running the line-count and emoji checks locally
+
+The scripts in `scripts/` need only Node.js 22 or later and git, so they run the same way on
+Windows, macOS and Linux. Run them from the repository root:
+
+```
+node scripts/check-line-count.mjs
+node scripts/check-emoji.mjs
+node --test "scripts/tests/*.test.mjs"
+```
+
+Each check prints the file (and the line and column for an emoji) and exits with code 1 when it
+finds a problem. The `Repo checks` workflow runs all three on each pull request.
