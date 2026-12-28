@@ -218,8 +218,10 @@ stateDiagram-v2
 
 ### Tarot draw
 
-`POST /api/divination/tarot/draws` draws a spread on the server and returns the readings in the
-language chosen by `Accept-Language`. It needs no sign-in, and nothing about the caller is saved.
+`POST /api/divination/tarot/draws` draws a spread on the server and returns each reading in both
+Thai and English. It needs no sign-in, and nothing about the caller is saved.
+The app calls it once, when the user opens the face-down cards they chose; the server decides then,
+at random, which card each one is ([Product concept](01-product-concept.md#tarot)).
 It is a `POST` because every call gives a new random result, and the response has
 `Cache-Control: no-store`, so no cache ever answers it.
 
@@ -234,15 +236,19 @@ It is a `POST` because every call gives a new random result, and the response ha
 {
   "spread": "three_cards",
   "cards": [
-    { "position": "past", "cardCode": "the_tower", "isReversed": true, "text": "..." },
-    { "position": "present", "cardCode": "the_star", "isReversed": false, "text": "..." },
-    { "position": "future", "cardCode": "the_sun", "isReversed": false, "text": "..." }
+    { "position": "past", "cardCode": "the_tower", "isReversed": true, "text": { "th": "...", "en": "..." } },
+    { "position": "present", "cardCode": "the_star", "isReversed": false, "text": { "th": "...", "en": "..." } },
+    { "position": "future", "cardCode": "the_sun", "isReversed": false, "text": { "th": "...", "en": "..." } }
   ]
 }
 ```
 
 - `position` is `only` for the one-card spread, otherwise `past`, `present` and `future`.
 - The app shows each card's name and picture from `cardCode`; the API sends only the reading text.
+- `text` holds both languages, so when the user switches language on a result, the app shows the
+  same cards with the other text and does not call the API again (a second call would draw new
+  cards). This is the one exception to choosing the language with `Accept-Language` (see
+  [Language](#language)); the header is still read and echoed in `Content-Language`.
 - Until the Minor Arcana readings are written, the cards come from the 22 Major Arcana.
 
 ### CORS
@@ -305,6 +311,8 @@ failed results, validation errors, unknown routes, rate limits and unhandled exc
   the same default as the app.
 - The response says which language was used in `Content-Language`.
 - Endpoints read the choice with `HttpContext.GetLanguage()` and pass it to queries as a `Language` value.
+- Exception: the tarot draw returns both languages in one answer (a `LocalizedText` with `th` and
+  `en`), because a draw cannot be repeated to get the other language.
 - Only the UI culture follows the header. The formatting culture stays invariant, because the Thai
   culture formats dates in the Buddhist calendar.
 
@@ -358,12 +366,24 @@ frontend/fortune-app/
   reasons: [ADR 0014](adr/0014-app-theme-and-bundled-assets.md).
 - **Fonts** (Prompt, IBM Plex Sans Thai Looped) are bundled, so no request goes to a font CDN.
   Headings use line height 1.5 and body text 1.8, so Thai vowels and tone marks are not clipped.
-- **Menu:** shows only pages that exist. Each new page adds its own menu item in its own PR.
+- **Menu:** shows only pages that exist (now Home and Tarot). Each new page adds its own menu item in
+  its own PR. On desktop the menu is in the header; below 600 px it moves to a bar at the bottom of the
+  window.
+- **Calling the API:** the API address is the `API_BASE_URL` token in `src/app/core/api/`. Until the
+  server is deployed it is `http://localhost:5299`, the API run from `backend/README.md`.
+- **Tarot page** (`features/tarot`): the user picks one or three cards from the face-down deck, then
+  opens them with one call to the tarot draw endpoint. The deck is one tab stop (arrow keys, Home and
+  End move between cards); each card is a button with `aria-pressed`, and animations stop when the
+  device asks for reduced motion. The layout holds 22 cards now and 78 after the Minor Arcana: at
+  most 13 cards a row on desktop and 5 on a 360 px phone, with rows overlapping so every card keeps a
+  visible press area of at least 56 x 45 px.
 - **Illustrations** are SVG files drawn for this project, one per picture, so colour codes stay out of
   the page templates and stylesheets.
 - Static assets (tarot card art, omikuji slips) are bundled with the app, so no blob storage is needed.
   Tarot art comes from scans of the public-domain 1909 deck, with the source credited
-  (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)).
+  (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)). The files are in
+  `src/assets/tarot/cards/`, one `.webp` per card code, and `SOURCES.md` there names the scan each
+  file comes from. The face-down card back is our own drawing (`illustrations/card-back.svg`).
 - **Local notifications:** on mobile, the app loads the next 7 days of messages and schedules them on
   the device. The desktop notification plugin cannot schedule, so on desktop the day's message is
   shown while the app is open.
@@ -374,7 +394,9 @@ frontend/fortune-app/
 - **Content security policy:** set in `src-tauri/tauri.conf.json`. Scripts, styles, images and fonts
   may come only from the app itself. `style-src` also allows inline styles, because Angular adds
   component styles at runtime, so Tauri is told not to add hashes to that directive (a hash would
-  switch inline styles off). `connect-src` gets the API's address in the PR that first calls the API.
+  switch inline styles off). `connect-src` also allows the API's address (`http://localhost:5299` until
+  deployment). `npm run tauri dev` on Windows does not enforce the policy, so a change to it is checked
+  with `npm run tauri build`.
 
 ## Testing strategy
 

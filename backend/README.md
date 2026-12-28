@@ -60,7 +60,8 @@ Invoke-RestMethod -Method Post -Uri http://localhost:5299/api/divination/tarot/d
   ConvertTo-Json -Depth 3
 ```
 
-Use `one_card` for a single card and `en` for English. On Linux:
+Use `one_card` for a single card. Each reading comes in Thai and English (`text.th` and `text.en`),
+whatever `Accept-Language` says. On Linux:
 
 ```bash
 curl -s -X POST http://localhost:5299/api/divination/tarot/draws \
