@@ -1,0 +1,45 @@
+<div class="title-bar">
+  <div class="title">
+    <h1>{{ 'tarot.title' | transloco }}</h1>
+    @if (!reading()) {
+      <p>{{ 'tarot.instruction.' + spread() | transloco }}</p>
+    }
+  </div>
+  <mat-button-toggle-group
+    hideSingleSelectionIndicator
+    [value]="spread()"
+    [attr.aria-label]="'tarot.spreadLabel' | transloco"
+    (change)="changeSpread($event)"
+  >
+    @for (option of spreads; track option) {
+      <mat-button-toggle [value]="option">{{
+        'tarot.spreads.' + option | transloco
+      }}</mat-button-toggle>
+    }
+  </mat-button-toggle-group>
+  @if (reading()) {
+    <button type="button" class="pill primary" (click)="startOver()">
+      {{ 'tarot.chooseAgain' | transloco }}
+    </button>
+  }
+</div>
+
+@if (reading(); as reading) {
+  <app-tarot-result [reading]="reading" [language]="language.active()" />
+} @else {
+  <app-card-deck
+    [size]="deckSize"
+    [chosen]="chosen()"
+    [positions]="positions()"
+    [locked]="isOpening()"
+    (cardPress)="pressCard($event)"
+  />
+  <app-choice-bar
+    [count]="chosen().length"
+    [total]="positions().length"
+    [opening]="isOpening()"
+    [error]="error()"
+    (shuffle)="startOver()"
+    (read)="open()"
+  />
+}

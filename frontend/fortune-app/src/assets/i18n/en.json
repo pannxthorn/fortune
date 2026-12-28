@@ -28,7 +28,8 @@
   "systems": {
     "tarot": {
       "name": "Tarot",
-      "summary": "Draw one card, or three cards for past, present and future"
+      "summary": "Choose one card, or three cards for past, present and future",
+      "open": "Open tarot"
     },
     "omikuji": {
       "name": "Omikuji",
@@ -45,6 +46,152 @@
     "saju": {
       "name": "Saju",
       "summary": "Korean Four Pillars from your date and time of birth"
+    }
+  },
+  "menu": {
+    "label": "Main menu",
+    "home": "Home",
+    "tarot": "Tarot"
+  },
+  "tarot": {
+    "title": "Tarot",
+    "instruction": {
+      "one_card": "Think of your question and choose 1 card",
+      "three_cards": "Think of your question and choose 3 cards"
+    },
+    "spreadLabel": "Number of cards",
+    "spreads": {
+      "one_card": "1 card",
+      "three_cards": "3 cards"
+    },
+    "deckLabel": "Face-down deck",
+    "card": "Card {{number}}",
+    "chosenCard": "Card {{number}}, {{position}}",
+    "chosenCount": "{{count}} of {{total}} chosen",
+    "shuffle": "Shuffle",
+    "read": "Read the cards",
+    "opening": "Opening the cards",
+    "retry": "Try again",
+    "chooseAgain": "Choose again",
+    "choiceMarks": {
+      "only": "1",
+      "past": "Past",
+      "present": "Present",
+      "future": "Future"
+    },
+    "positions": {
+      "only": "Your card",
+      "past": "Past",
+      "present": "Present",
+      "future": "Future"
+    },
+    "errors": {
+      "network": {
+        "title": "The cards could not be opened",
+        "detail": "The app cannot reach the server. Your chosen cards are kept."
+      },
+      "tooMany": {
+        "title": "Too many readings",
+        "detail": "Wait a moment. Your chosen cards are kept."
+      },
+      "server": {
+        "title": "The cards could not be opened",
+        "detail": "The server had a problem. Your chosen cards are kept."
+      }
+    },
+    "resultHeading": "Your reading",
+    "upright": "Upright",
+    "reversed": "Reversed",
+    "credit": "Card images scanned from the 1909 deck, in the public domain",
+    "cards": {
+      "the_fool": {
+        "name": "The Fool",
+        "englishName": "The Fool"
+      },
+      "the_magician": {
+        "name": "The Magician",
+        "englishName": "The Magician"
+      },
+      "the_high_priestess": {
+        "name": "The High Priestess",
+        "englishName": "The High Priestess"
+      },
+      "the_empress": {
+        "name": "The Empress",
+        "englishName": "The Empress"
+      },
+      "the_emperor": {
+        "name": "The Emperor",
+        "englishName": "The Emperor"
+      },
+      "the_hierophant": {
+        "name": "The Hierophant",
+        "englishName": "The Hierophant"
+      },
+      "the_lovers": {
+        "name": "The Lovers",
+        "englishName": "The Lovers"
+      },
+      "the_chariot": {
+        "name": "The Chariot",
+        "englishName": "The Chariot"
+      },
+      "strength": {
+        "name": "Strength",
+        "englishName": "Strength"
+      },
+      "the_hermit": {
+        "name": "The Hermit",
+        "englishName": "The Hermit"
+      },
+      "wheel_of_fortune": {
+        "name": "Wheel of Fortune",
+        "englishName": "Wheel of Fortune"
+      },
+      "justice": {
+        "name": "Justice",
+        "englishName": "Justice"
+      },
+      "the_hanged_man": {
+        "name": "The Hanged Man",
+        "englishName": "The Hanged Man"
+      },
+      "death": {
+        "name": "Death",
+        "englishName": "Death"
+      },
+      "temperance": {
+        "name": "Temperance",
+        "englishName": "Temperance"
+      },
+      "the_devil": {
+        "name": "The Devil",
+        "englishName": "The Devil"
+      },
+      "the_tower": {
+        "name": "The Tower",
+        "englishName": "The Tower"
+      },
+      "the_star": {
+        "name": "The Star",
+        "englishName": "The Star"
+      },
+      "the_moon": {
+        "name": "The Moon",
+        "englishName": "The Moon"
+      },
+      "the_sun": {
+        "name": "The Sun",
+        "englishName": "The Sun"
+      },
+      "judgement": {
+        "name": "Judgement",
+        "englishName": "Judgement"
+      },
+      "the_world": {
+        "name": "The World",
+        "englishName": "The World"
+      }
     }
   }
 }

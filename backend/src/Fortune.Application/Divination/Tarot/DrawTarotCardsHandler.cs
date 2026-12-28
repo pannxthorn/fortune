@@ -26,11 +26,11 @@ public sealed class DrawTarotCardsHandler(TarotDrawer drawer, IReadDbConnection 
         var cardCodes = draw.Cards.Select(drawn => drawn.Card.Code).ToArray();
         var meanings = await database.QueryAsync<MeaningRow>(MeaningsSql, new { CardCodes = cardCodes }, cancellationToken);
 
-        var cards = draw.Cards.Select(drawn => ToReadingCard(drawn, meanings, query.Language)).ToList();
+        var cards = draw.Cards.Select(drawn => ToReadingCard(drawn, meanings)).ToList();
         return Result.Ok(new TarotReading(draw.Spread, cards));
     }
 
-    private static TarotReadingCard ToReadingCard(DrawnCard drawn, IReadOnlyList<MeaningRow> meanings, Language language)
+    private static TarotReadingCard ToReadingCard(DrawnCard drawn, IReadOnlyList<MeaningRow> meanings)
     {
         var meaning = meanings.SingleOrDefault(row =>
             string.Equals(row.CardCode, drawn.Card.Code, StringComparison.Ordinal) && row.IsReversed == drawn.IsReversed);
@@ -42,13 +42,7 @@ public sealed class DrawTarotCardsHandler(TarotDrawer drawer, IReadDbConnection 
             throw new InvalidOperationException($"No reading text for {drawn.Card.Code} (reversed: {drawn.IsReversed}).");
         }
 
-        var text = language switch
-        {
-            Language.Thai => meaning.TextTh,
-            Language.English => meaning.TextEn,
-            _ => throw new ArgumentOutOfRangeException(nameof(language), language, message: null),
-        };
-        return new TarotReadingCard(drawn.Position, drawn.Card.Code, drawn.IsReversed, text);
+        return new TarotReadingCard(drawn.Position, drawn.Card.Code, drawn.IsReversed, new LocalizedText(meaning.TextTh, meaning.TextEn));
     }
 
     // Filled by Dapper from the snake_case columns.

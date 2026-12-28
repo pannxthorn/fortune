@@ -51,9 +51,16 @@ Tojeong Bigyeol (토정비결), Vedic astrology (Jyotish), Western zodiac, numer
   each Ace to Ten, then Page, Knight, Queen, King). Names and Major Arcana numbers follow Waite's
   *The Pictorial Key to the Tarot*, so Strength is 8 and Justice is 11.
 - Two spreads: **one card**, and **three cards** (past, present, future).
-- The server draws the cards. A card never appears twice in one draw, and each card has a 50 % chance
-  of being reversed.
+- The user chooses the cards from the **whole deck lying face down**: one card, or three cards, which
+  become past, present and future in the order they were pressed. Pressing a chosen card again
+  cancels it, and the later choices move up.
+- The cards are face down, so a choice only says which places in the spread are filled and in what
+  order. When the user asks for the reading, the **server decides at random which card each chosen
+  card is**: the first reading belongs to the first card pressed. A card never appears twice in one
+  draw, and each card has a 50 % chance of being reversed.
 - Until the Minor Arcana readings are written, draws use only the **22 Major Arcana**.
+- The app calls the server once, when the cards are opened. A failed call keeps the chosen cards, so
+  the user can try again without choosing again.
 - A draw is random, but the same drawn cards always give the same text
   (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)).
 

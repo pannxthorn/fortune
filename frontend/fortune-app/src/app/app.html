@@ -1,9 +1,33 @@
+<ng-template #menuLinks>
+  @for (item of menuItems; track item.path) {
+    <a
+      [routerLink]="item.path"
+      routerLinkActive="active"
+      ariaCurrentWhenActive="page"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      <svg class="icon" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24">
+        @if (item.icon === 'home') {
+          <path d="M4.5 10.5 12 4l7.5 6.5V19a1 1 0 0 1-1 1H15v-5.5H9V20H5.5a1 1 0 0 1-1-1z" />
+        } @else {
+          <rect x="6.5" y="3.5" width="11" height="17" rx="2" />
+          <path d="M9.5 7.5h5M9.5 16.5h5" />
+        }
+      </svg>
+      {{ item.labelKey | transloco }}
+    </a>
+  }
+</ng-template>
+
 <div class="shell">
   <header>
     <a class="brand" routerLink="/">
       <img src="assets/illustrations/logo.svg" alt="" width="32" height="32" />
       {{ 'app.name' | transloco }}
     </a>
+    <nav class="menu top" [attr.aria-label]="'menu.label' | transloco">
+      <ng-container [ngTemplateOutlet]="menuLinks" />
+    </nav>
     <app-language-switcher [language]="language.active()" (languageChange)="language.use($event)" />
   </header>
 
@@ -12,4 +36,8 @@
   </main>
 
   <footer>{{ 'home.disclaimer' | transloco }}</footer>
+
+  <nav class="menu bottom" [attr.aria-label]="'menu.label' | transloco">
+    <ng-container [ngTemplateOutlet]="menuLinks" />
+  </nav>
 </div>

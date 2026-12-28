@@ -1,0 +1,38 @@
+<h2 #heading class="cdk-visually-hidden" tabindex="-1">
+  {{ 'tarot.resultHeading' | transloco }}
+</h2>
+<ol class="spread" [class.single]="reading().cards.length === 1">
+  @for (card of reading().cards; track card.position) {
+    @let position = 'tarot.positions.' + card.position | transloco;
+    <li class="reading">
+      <div class="picture">
+        <span class="caption" aria-hidden="true">{{ position }}</span>
+        <span class="face">
+          <img
+            [class.reversed]="card.isReversed"
+            [src]="imageUrl(card.cardCode)"
+            alt=""
+            width="420"
+            height="720"
+          />
+        </span>
+      </div>
+      <div class="text">
+        <p class="position">{{ position }}</p>
+        <h3 class="name">
+          <span>{{ 'tarot.cards.' + card.cardCode + '.name' | transloco }}</span>
+          <span class="orientation">{{
+            (card.isReversed ? 'tarot.reversed' : 'tarot.upright') | transloco
+          }}</span>
+          @if (language() === 'th') {
+            <span class="english-name" lang="en">{{
+              'tarot.cards.' + card.cardCode + '.englishName' | transloco
+            }}</span>
+          }
+        </h3>
+        <p class="body">{{ card.text[language()] }}</p>
+      </div>
+    </li>
+  }
+</ol>
+<p class="credit">{{ 'tarot.credit' | transloco }}</p>

@@ -67,5 +67,6 @@ Buttons and toggles are 44 px high, so they are easy to tap.
 ## Illustrations
 
 Drawn for this project, one SVG file each in `frontend/fortune-app/src/assets/illustrations/`. Their
-colours are part of the drawing and are not tokens. The tarot card faces and readings of the tarot
-mockup are placeholders and are reviewed separately before PR 11.
+colours are part of the drawing and are not tokens. The face-down tarot card back
+(`card-back.svg`) is one of them. The tarot card faces are not illustrations: they are scans of the
+public-domain 1909 deck in `src/assets/tarot/cards/` (see [ADR 0012](../adr/0012-readings-from-traditional-texts.md)).

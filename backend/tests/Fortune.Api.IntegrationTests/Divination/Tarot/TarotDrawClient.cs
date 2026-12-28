@@ -14,13 +14,16 @@ internal static class TarotDrawClient
         Converters = { new JsonStringEnumConverter(JsonNamingPolicy.SnakeCaseLower) },
     };
 
-    public static Task<HttpResponseMessage> PostDrawAsync(this HttpClient client, string body, string language)
+    public static Task<HttpResponseMessage> PostDrawAsync(this HttpClient client, string body, string? language)
     {
         var request = new HttpRequestMessage(HttpMethod.Post, new Uri(DivinationEndpoints.TarotDrawsPath, UriKind.Relative))
         {
             Content = new StringContent(body, System.Text.Encoding.UTF8, "application/json"),
         };
-        request.Headers.TryAddWithoutValidation("Accept-Language", language);
+        if (language is not null)
+        {
+            request.Headers.TryAddWithoutValidation("Accept-Language", language);
+        }
 
         return client.SendAsync(request, TestContext.Current.CancellationToken);
     }

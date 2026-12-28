@@ -1,0 +1,31 @@
+@if (error(); as error) {
+  <div class="alert" role="alert">
+    <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" />
+      <path d="M12 7v6M12 16.5v.5" />
+    </svg>
+    <p>
+      <strong>{{ 'tarot.errors.' + error + '.title' | transloco }}</strong>
+      {{ 'tarot.errors.' + error + '.detail' | transloco }}
+    </p>
+  </div>
+}
+@if (opening()) {
+  <div class="progress" aria-hidden="true"><span></span></div>
+}
+<p class="count" role="status">
+  {{ 'tarot.chosenCount' | transloco: { count: count(), total: total() } }}
+</p>
+<button type="button" class="pill" (click)="shuffle.emit()">
+  {{ 'tarot.shuffle' | transloco }}
+</button>
+<button
+  type="button"
+  class="pill read"
+  [class.primary]="canRead()"
+  [disabled]="!canRead()"
+  [attr.aria-busy]="opening() || null"
+  (click)="read.emit()"
+>
+  {{ readLabel() | transloco }}
+</button>

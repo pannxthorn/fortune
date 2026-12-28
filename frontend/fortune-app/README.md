@@ -21,6 +21,13 @@ Run these in `frontend/fortune-app`.
 | `npm run format:check`      | Checks formatting with Prettier (`npm run format` fixes it)              |
 | `npm run build`             | Builds for production into `dist/fortune-app`                            |
 
+## Try the tarot page
+
+The tarot page calls the API at `http://localhost:5299`. Start PostgreSQL and the API first, as in
+[backend/README.md](../../backend/README.md), then run `npm start` and open
+http://localhost:4200/tarot. Without the API, the page shows that it cannot reach the server and keeps
+the chosen cards, so "Try again" works once the API is running.
+
 ## Desktop app (Tauri)
 
 The desktop app is the same Angular app inside a Tauri 2 window. The Rust part is in `src-tauri/`
@@ -63,7 +70,7 @@ Run these in `frontend/fortune-app`, after `npm ci`.
 | Command                                                      | What it does                                                                              |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------- |
 | `npm run tauri dev`                                          | Starts `npm start` and opens the app in a desktop window that reloads on change           |
-| `npm run tauri build -- --no-bundle`                         | Builds `src-tauri/target/release/fortune.exe` (no installer)                              |
+| `npm run tauri build -- --no-bundle`                         | Builds `src-tauri/target/release/fortune.exe` (no installer), with the CSP enforced       |
 | `cargo fmt --check` (in `src-tauri`)                         | Checks Rust formatting (`cargo fmt` fixes it)                                             |
 | `cargo clippy --all-targets -- -D warnings` (in `src-tauri`) | Runs clippy with warnings as errors, including the size limits in `src-tauri/clippy.toml` |
 

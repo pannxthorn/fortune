@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
+import { RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { DivinationSystemSummary } from '../divination-systems';
 
 @Component({
   selector: 'app-system-card',
-  imports: [MatCardModule, TranslocoPipe],
+  imports: [MatCardModule, RouterLink, TranslocoPipe],
   templateUrl: './system-card.html',
   styleUrl: './system-card.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

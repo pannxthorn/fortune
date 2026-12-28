@@ -1,6 +1,6 @@
 # ADR 0012 — No AI at runtime; content drafted with AI help from named texts
 
-**Status:** Accepted · 2026-12 (revised 2026-12-28)
+**Status:** Accepted · 2026-12 (revised 2026-12-28: tarot cards are chosen face down)
 
 ## Context
 Readings could be written by an AI model for each user, or taken from the rules and
@@ -13,9 +13,12 @@ Readings are **deterministic**: algorithms implement each tradition's rules, and
 come from curated content stored as data (`text_th`, `text_en`). Content is rewritten in our own
 words from public-domain sources.
 
-- **Draws are random, text is fixed.** The server draws tarot cards (one-card and three-card spreads,
-  50 % chance of reversed). The same drawn cards always give the same text. The draw takes its
-  randomness from a `Random` passed in, so tests fix the result.
+- **Draws are random, text is fixed.** The user chooses face-down cards from the whole deck (one or
+  three); when they are opened, the server decides at random which card each chosen card is, with a
+  50 % chance of reversed. The first reading belongs to the first card chosen. The app cannot know or
+  influence the cards before they are opened, so the choice is part of the ritual, not of the result.
+  The same drawn cards always give the same text. The draw takes its randomness from a `Random` passed
+  in, so tests fix the result.
 - **No AI at runtime.** The app never generates a reading with AI while it is being used.
 - **Who writes the content.** The content is drafted with AI help from **named public-domain texts**,
   and the project owner reviews every piece before it is merged.

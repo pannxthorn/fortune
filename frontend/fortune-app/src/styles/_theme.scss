@@ -127,6 +127,9 @@ html {
   --app-radius-badge: 16px;
 
   --app-content-max-width: 1240px;
+  // The phone menu at the bottom of the window (64 px links and a 1 px top border). Sticky bars stop
+  // above it.
+  --app-bottom-menu-height: 65px;
   --app-focus-ring: 3px solid var(--mat-sys-on-surface);
 
   // Type roles of the home page mockup: weight, size / line height, family.
@@ -135,6 +138,8 @@ html {
   --app-type-section: 600 26px / #{$heading-line-height} #{$heading-font};
   --app-type-card-title: 600 20px / #{$heading-line-height} #{$heading-font};
   --app-type-badge: 500 14px / 22px #{$heading-font};
+  --app-type-label: 500 15px / 24px #{$heading-font};
+  --app-type-button: 500 16px / 26px #{$heading-font};
   --app-type-lead: 400 18px / #{$body-line-height} #{$body-font};
   --app-type-body: 400 16px / #{$body-line-height} #{$body-font};
   --app-type-small: 400 14px / #{$body-line-height} #{$body-font};
