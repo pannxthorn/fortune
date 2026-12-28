@@ -76,6 +76,7 @@ backend/
 └─ tests/
    ├─ Fortune.Domain.Tests/          Unit tests for the divination algorithms
    ├─ Fortune.Application.Tests/     Handler tests
+   ├─ Fortune.ArchitectureTests/     Module boundary rules
    └─ Fortune.Api.IntegrationTests/  WebApplicationFactory + Testcontainers (PostgreSQL)
 ```
 
@@ -100,9 +101,15 @@ How the boundaries are kept with one `IAppDbContext` ([ADR 0002](adr/0002-modula
 
 - There is **one** `IAppDbContext`, but each module's tables live in **their own PostgreSQL schema**
   (`divination`, `membership`, `billing`, `notifications`).
+- A type belongs to a module when one of its namespace segments is the module name, for example
+  `Fortune.Domain.Billing.Subscription`. An entity is put into its module's schema by convention,
+  so schema names are not typed in entity configurations.
 - An **architecture test** fails the build if code in one module uses another module's entities or schema.
+  It reads the compiled code, so it also finds another module's schema named in Dapper SQL strings.
 - When a module needs another module's data, it calls a **contract** (an Application-level interface)
-  that the owning module implements. For example, the daily job asks Membership for due members and
+  that the owning module implements. Contracts live in a `Contracts` namespace inside the owning module,
+  for example `Fortune.Application.Membership.Contracts`, and are the only types of another module that
+  code may use. For example, the daily job asks Membership for due members and
   Billing for active subscriptions; it never queries their tables itself.
 
 ## CQRS
@@ -121,6 +128,9 @@ Pipeline behaviours: validation, logging, and a transaction wrapper for commands
 - **Primary keys:** UUID v7 (`Guid.CreateVersion7()`). They sort by time, so indexes stay efficient.
 - **Soft delete:** `IsDeleted` combined with an EF Core **global query filter**, so every query filters automatically.
 - **Audit fields** (`CreatedAt`, `CreatedBy`, `UpdatedAt`, `UpdatedBy`): filled in by a `SaveChanges` **interceptor**.
+- **Local development:** `compose.dev.yaml` at the repository root runs PostgreSQL in Docker with a
+  development-only password, bound to `127.0.0.1`. Integration tests start their own PostgreSQL container
+  with Testcontainers. Setup steps are in [backend/README.md](../backend/README.md).
 - **Content:** reading texts sit in tables with `text_th` and `text_en` columns, seeded from versioned JSON files.
 - **Time:** all timestamps are stored in UTC. "Today" for divination is calculated in `Asia/Bangkok` through `TimeProvider`.
 - **Birth data:** birth date, birth time when known, and the **time zone of the birth place** (needed by Saju).
@@ -214,7 +224,7 @@ frontend/fortune-app/
 | Level | Scope | Tools |
 |---|---|---|
 | Unit | Divination algorithms, domain rules. They have no I/O, so they run fast. Saju pillars are compared with a reliable manseryeok (만세력) calendar. | xUnit, Shouldly, `FakeTimeProvider` |
-| Architecture | No module uses another module's entities or schema | xUnit |
+| Architecture | No module uses another module's entities or schema | xUnit, Mono.Cecil |
 | Application | Handlers with fake ports | xUnit |
 | Integration | API + real PostgreSQL + Quartz job | WebApplicationFactory, Testcontainers |
 | Frontend | Components and services | Angular testing tools |

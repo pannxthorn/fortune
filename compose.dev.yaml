@@ -1,0 +1,23 @@
+# Local development database only. Production runs its own Compose file with real secrets.
+# The port is bound to 127.0.0.1, so other machines on the network cannot connect.
+name: fortune-dev
+
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: fortune
+      POSTGRES_USER: fortune
+      POSTGRES_PASSWORD: fortune_local_dev_only
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fortune -d fortune"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  postgres-data:

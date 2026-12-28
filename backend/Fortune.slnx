@@ -9,6 +9,7 @@
   <Folder Name="/tests/">
     <Project Path="tests/Fortune.Api.IntegrationTests/Fortune.Api.IntegrationTests.csproj" />
     <Project Path="tests/Fortune.Application.Tests/Fortune.Application.Tests.csproj" />
+    <Project Path="tests/Fortune.ArchitectureTests/Fortune.ArchitectureTests.csproj" />
     <Project Path="tests/Fortune.Domain.Tests/Fortune.Domain.Tests.csproj" />
   </Folder>
 </Solution>
