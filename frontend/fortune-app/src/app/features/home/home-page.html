@@ -1,0 +1,23 @@
+<section class="intro">
+  <h1>{{ 'home.title' | transloco }}</h1>
+  <p>{{ 'home.subtitle' | transloco }}</p>
+</section>
+
+<ul class="systems">
+  @for (system of systems; track system.key) {
+    <li>
+      <mat-card appearance="outlined">
+        <mat-card-header>
+          <mat-card-title>{{ 'systems.' + system.key + '.name' | transloco }}</mat-card-title>
+          <mat-card-subtitle>{{ 'countries.' + system.countryKey | transloco }}</mat-card-subtitle>
+        </mat-card-header>
+        <mat-card-content>
+          <p>{{ 'systems.' + system.key + '.summary' | transloco }}</p>
+        </mat-card-content>
+        <mat-card-footer>
+          <span class="status">{{ 'home.comingSoon' | transloco }}</span>
+        </mat-card-footer>
+      </mat-card>
+    </li>
+  }
+</ul>

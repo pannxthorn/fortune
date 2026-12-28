@@ -1,0 +1,43 @@
+{
+  "app": {
+    "name": "Fortune"
+  },
+  "languageSwitcher": {
+    "label": "Choose language",
+    "th": "ไทย",
+    "en": "English"
+  },
+  "home": {
+    "title": "Fortune-telling from around the world",
+    "subtitle": "Thai, Korean, Japanese and Western divination in one place",
+    "comingSoon": "Coming soon"
+  },
+  "countries": {
+    "italy": "Italy",
+    "japan": "Japan",
+    "thailand": "Thailand",
+    "korea": "Korea"
+  },
+  "systems": {
+    "tarot": {
+      "name": "Tarot",
+      "summary": "Draw one card, or three cards for past, present and future"
+    },
+    "omikuji": {
+      "name": "Omikuji",
+      "summary": "Draw a fortune slip, as at a Japanese shrine"
+    },
+    "luckyColor": {
+      "name": "Lucky colour",
+      "summary": "The colour to wear today, and the colour to avoid for your birth weekday"
+    },
+    "mahathaksa": {
+      "name": "Mahathaksa",
+      "summary": "The 8 planetary positions read from your birth weekday"
+    },
+    "saju": {
+      "name": "Saju",
+      "summary": "Korean Four Pillars from your date and time of birth"
+    }
+  }
+}

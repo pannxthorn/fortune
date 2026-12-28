@@ -1,0 +1,9 @@
+<mat-toolbar>
+  <span class="app-name">{{ 'app.name' | transloco }}</span>
+  <span class="spacer"></span>
+  <app-language-switcher [language]="language.active()" (languageChange)="language.use($event)" />
+</mat-toolbar>
+
+<main>
+  <router-outlet />
+</main>

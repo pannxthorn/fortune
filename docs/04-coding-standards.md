@@ -196,6 +196,10 @@ Lines are counted as shown in the editor, including blank lines and comments.
 EF Core migrations, source-generated code (Mediator, Mapperly), seed JSON files, i18n files
 (`th.json`, `en.json`) and lock files.
 
+Angular test files (`*.spec.ts`) have no function length limit, because ESLint
+`max-lines-per-function` counts a whole `describe` block as one function. Their file ceiling of 800
+lines still applies.
+
 ### The spirit of the rule
 
 The numbers are a **warning signal, not a target**. Never split a file just to get under a limit.

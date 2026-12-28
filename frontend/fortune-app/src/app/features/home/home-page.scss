@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px 16px;
+}
+
+.intro h1 {
+  font: var(--mat-sys-headline-medium);
+  margin: 0 0 8px;
+}
+
+.intro p {
+  color: var(--mat-sys-on-surface-variant);
+  margin: 0 0 24px;
+}
+
+.systems {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+mat-card {
+  height: 100%;
+}
+
+.status {
+  display: block;
+  padding: 0 16px 16px;
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-large);
+}
