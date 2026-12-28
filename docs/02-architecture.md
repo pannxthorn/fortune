@@ -212,6 +212,57 @@ stateDiagram-v2
 - Minimal API endpoint groups per module: `/api/divination`, `/api/membership`, `/api/billing`
 - Endpoints send a command or query through Mediator and turn its `Result` into a response with
   `ToHttpResult()`: `200` with the value, `204` for a `Result` without a value, or an error.
+- JSON property names are camelCase. Enum values are snake_case strings, such as `three_cards`, the same
+  style as card codes. A number in place of an enum value is refused with `400` `bad_request`, so clients
+  never depend on the order of enum members.
+
+### Tarot draw
+
+`POST /api/divination/tarot/draws` draws a spread on the server and returns the readings in the
+language chosen by `Accept-Language`. It needs no sign-in, and nothing about the caller is saved.
+It is a `POST` because every call gives a new random result, and the response has
+`Cache-Control: no-store`, so no cache ever answers it.
+
+```json
+{ "spread": "three_cards" }
+```
+
+`spread` is `one_card` or `three_cards`. A missing `spread` is a validation error; an unknown one is
+`bad_request`. The answer lists the cards in the order of the spread's positions:
+
+```json
+{
+  "spread": "three_cards",
+  "cards": [
+    { "position": "past", "cardCode": "the_tower", "isReversed": true, "text": "..." },
+    { "position": "present", "cardCode": "the_star", "isReversed": false, "text": "..." },
+    { "position": "future", "cardCode": "the_sun", "isReversed": false, "text": "..." }
+  ]
+}
+```
+
+- `position` is `only` for the one-card spread, otherwise `past`, `present` and `future`.
+- The app shows each card's name and picture from `cardCode`; the API sends only the reading text.
+- Until the Minor Arcana readings are written, the cards come from the 22 Major Arcana.
+
+### CORS
+
+The app calls the API from its webview, so the API allows these origins:
+
+| Origin | Where | Environments |
+|---|---|---|
+| `http://tauri.localhost` | Tauri 2 on Windows and Android | All |
+| `tauri://localhost` | Tauri 2 on macOS and Linux | All |
+| `http://localhost:4200` | Angular dev server (`npm start`, `npm run tauri dev`) | Development only |
+
+- Allowed methods are `GET` and `POST`, and allowed request headers are `Content-Type` and
+  `Accept-Language`. `Retry-After` is exposed so the app can wait after a `429`. The auth PR adds
+  `Authorization` when the first endpoint needs it.
+- No cookies are sent, so credentials stay off.
+- CORS runs before error handling and rate limiting, so errors and `429` responses carry the CORS
+  headers too, and a preflight request does not count against the rate limit.
+- The origins are fixed in code (`Fortune.Api/Cors/CorsSetup.cs`), not in settings, because they come
+  from Tauri and do not change between deployments.
 
 ### Errors
 

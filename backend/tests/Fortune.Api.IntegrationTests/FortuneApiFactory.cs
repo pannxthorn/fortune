@@ -41,6 +41,12 @@ public sealed class FortuneApiFactory : WebApplicationFactory<Program>, IAsyncLi
         await _postgres.DisposeAsync();
     }
 
-    protected override void ConfigureWebHost(IWebHostBuilder builder) =>
+    protected override void ConfigureWebHost(IWebHostBuilder builder)
+    {
         builder.UseSetting("ConnectionStrings:Fortune", _postgres.GetConnectionString());
+
+        // Every test client shares one rate limit partition, so the normal 60 a minute would make
+        // tests fail at random as more are added. Pipeline/RateLimitingTests checks the limit itself.
+        builder.UseSetting("RateLimiting:PermitsPerMinute", "100000");
+    }
 }

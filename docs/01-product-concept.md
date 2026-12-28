@@ -146,7 +146,9 @@ Design details: [Background jobs](03-background-jobs.md).
     words harsh ones such as sickness, ruin or death as cautions, not predictions;
   - leaves out Waite's references to the Querent's gender ("if male", "for a maid"), so every reading
     fits every user;
-  - does not repeat the card's name or orientation, which the app shows next to the text.
+  - does not repeat the card's name or orientation, which the app shows next to the text;
+  - stands on its own. A reversed reading never points back to the upright one ("the same, but milder"),
+    because the user sees only the text of the card they drew.
 - **Tarot card art** comes from scans of the public-domain **1909** deck, with the source credited.
   The 1971 U.S. Games Systems edition is never used, and the app does not use the name "Rider-Waite".
 - Every reading is labelled **"for entertainment purposes"**.
