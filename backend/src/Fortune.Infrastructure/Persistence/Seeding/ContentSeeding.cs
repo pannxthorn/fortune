@@ -15,8 +15,30 @@ public static class ContentSeeding
         ArgumentNullException.ThrowIfNull(options);
 
         // The dotnet ef tool calls the synchronous version, the app calls the async one.
-        return options
-            .UseSeeding((context, _) => TarotMeaningSeeder.Seed(context))
-            .UseAsyncSeeding((context, _, cancellationToken) => TarotMeaningSeeder.SeedAsync(context, cancellationToken));
+        return options.UseSeeding(Seed).UseAsyncSeeding(SeedAsync);
+    }
+
+    // EF Core also seeds after migrating down to an older migration, such as
+    // "dotnet ef database update CreateModuleSchemas". The content tables may not exist then,
+    // so seed only when every migration is applied.
+    private static void Seed(DbContext context, bool storeManagementPerformed)
+    {
+        if (context.Database.GetPendingMigrations().Any())
+        {
+            return;
+        }
+
+        TarotMeaningSeeder.Seed(context);
+    }
+
+    private static async Task SeedAsync(DbContext context, bool storeManagementPerformed, CancellationToken cancellationToken)
+    {
+        var pending = await context.Database.GetPendingMigrationsAsync(cancellationToken);
+        if (pending.Any())
+        {
+            return;
+        }
+
+        await TarotMeaningSeeder.SeedAsync(context, cancellationToken);
     }
 }

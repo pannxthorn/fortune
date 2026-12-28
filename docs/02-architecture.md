@@ -154,7 +154,8 @@ A transaction wrapper for commands is added with the first command that writes s
   - EF Core seeding (`UseSeeding` and `UseAsyncSeeding`) runs the seeders after
     `dotnet ef database update` and `Database.Migrate()`. A seeder makes the table match the files:
     it adds missing rows, updates changed texts and removes rows that are no longer in the files, so
-    running it again changes nothing.
+    running it again changes nothing. Seeding is skipped while a migration is still pending, such as
+    after `dotnet ef database update <OlderMigration>`, because the content tables may not exist yet.
   - Before anything is written, the files are checked: every text needs both `th` and `en`, every card
     code must exist, no card may appear twice, every file names its source, and an unknown JSON
     property is an error. A problem stops the seeding with a list of what is wrong.

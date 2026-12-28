@@ -80,33 +80,30 @@ public static class TarotContent
             yield return $"{where}: appears more than once";
         }
 
-        foreach (var problem in FindTextProblems(card.Upright).Concat(FindTextProblems(card.Reversed).Select(Reversed)))
+        foreach (var problem in FindTextProblems(card.Upright, "upright").Concat(FindTextProblems(card.Reversed, "reversed")))
         {
             yield return $"{where}: {problem}";
         }
     }
 
-    private static IEnumerable<string> FindTextProblems(TarotContentText? text)
+    private static IEnumerable<string> FindTextProblems(TarotContentText? text, string orientation)
     {
         if (text is null)
         {
-            yield return "upright text is missing";
+            yield return $"{orientation} text is missing";
             yield break;
         }
 
         if (string.IsNullOrWhiteSpace(text.Th))
         {
-            yield return "upright th text is missing";
+            yield return $"{orientation} th text is missing";
         }
 
         if (string.IsNullOrWhiteSpace(text.En))
         {
-            yield return "upright en text is missing";
+            yield return $"{orientation} en text is missing";
         }
     }
-
-    private static string Reversed(string uprightProblem) =>
-        uprightProblem.Replace("upright", "reversed", StringComparison.Ordinal);
 
     private static IEnumerable<TarotMeaningEntry> ToEntries(TarotContentFile file)
     {

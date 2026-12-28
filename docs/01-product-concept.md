@@ -142,8 +142,8 @@ Design details: [Background jobs](03-background-jobs.md).
   copyrighted books or translations.
 - **Tarot readings** follow Waite's divinatory meanings in *The Pictorial Key to the Tarot*, Part III,
   section 3, upright and reversed. Each reading is two or three sentences and:
-  - keeps every meaning Waite gives, including his second readings ("another account says ..."),
-    and words harsh ones such as sickness, ruin or death as cautions, not predictions;
+  - keeps Waite's main meanings, including his second readings ("another account says ..."), and
+    words harsh ones such as sickness, ruin or death as cautions, not predictions;
   - leaves out Waite's references to the Querent's gender ("if male", "for a maid"), so every reading
     fits every user;
   - does not repeat the card's name or orientation, which the app shows next to the text.

@@ -23,6 +23,10 @@ public sealed class FortuneApiFactory : WebApplicationFactory<Program>, IAsyncLi
 
     public string DatabaseName => new NpgsqlConnectionStringBuilder(_postgres.GetConnectionString()).Database!;
 
+    /// <summary>A connection string for another database in the same container, for tests that need an empty one.</summary>
+    public string ConnectionStringFor(string database) =>
+        new NpgsqlConnectionStringBuilder(_postgres.GetConnectionString()) { Database = database }.ConnectionString;
+
     public async ValueTask InitializeAsync()
     {
         await _postgres.StartAsync();
