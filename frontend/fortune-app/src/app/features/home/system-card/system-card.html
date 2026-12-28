@@ -25,6 +25,12 @@
       <span class="country">{{ 'countries.' + system().countryKey | transloco }}</span>
     </div>
     <p class="summary">{{ 'systems.' + system().key + '.summary' | transloco }}</p>
-    <span class="status">{{ 'home.comingSoon' | transloco }}</span>
+    @if (system().route; as route) {
+      <a class="open primary" [routerLink]="route">{{
+        'systems.' + system().key + '.open' | transloco
+      }}</a>
+    } @else {
+      <span class="status">{{ 'home.comingSoon' | transloco }}</span>
+    }
   </div>
 </mat-card>

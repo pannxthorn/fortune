@@ -52,11 +52,15 @@ describe('App', () => {
     expect(document.documentElement.lang).toBe('th');
   });
 
-  it('shows no navigation menu while the home page is the only page', async () => {
+  it('shows Home and Tarot in the menu and marks the current page', async () => {
     const fixture = await renderApp();
 
     const root = fixture.nativeElement as HTMLElement;
+    const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('nav.top a'));
 
-    expect(root.querySelector('nav')).toBeNull();
+    expect(links.map((link) => link.textContent?.trim())).toEqual(['หน้าแรก', 'ไพ่ทาโรต์']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(['/', '/tarot']);
+    expect(links[0].getAttribute('aria-current')).toBe('page');
+    expect(links[1].getAttribute('aria-current')).toBeNull();
   });
 });

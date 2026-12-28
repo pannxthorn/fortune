@@ -1,0 +1,53 @@
+@use 'breakpoints';
+@use 'controls';
+
+:host {
+  display: block;
+}
+
+@include controls.segmented-toggle(var(--mat-sys-surface));
+
+.title-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+  margin-bottom: 24px;
+}
+
+.title {
+  flex: 1 1 320px;
+
+  h1 {
+    margin: 0;
+    font: var(--app-type-section);
+  }
+
+  p {
+    margin: 0;
+    color: var(--mat-sys-on-surface-variant);
+  }
+}
+
+.pill {
+  @include controls.pill-button;
+}
+
+@media #{breakpoints.$compact} {
+  @include controls.segmented-toggle(var(--mat-sys-surface-container));
+
+  .title-bar {
+    gap: 14px 10px;
+    margin-bottom: 18px;
+  }
+
+  .title {
+    flex-basis: 100%;
+  }
+
+  .pill {
+    flex: 1 1 120px;
+    min-width: 0;
+    padding: 0 14px;
+  }
+}

@@ -1,8 +1,15 @@
+@use '@angular/cdk';
+@use 'breakpoints';
 @use 'fonts';
 @use 'theme';
 
+// .cdk-visually-hidden: text for screen readers only, such as the heading above a tarot result.
+@include cdk.a11y-visually-hidden();
+
 html {
   height: 100%;
+  // Keyboard focus never lands behind the sticky bar under the tarot deck, or the phone menu.
+  scroll-padding-bottom: 120px;
   // Never draw a fake bold or italic: a font weight that is not bundled would look smeared.
   font-synthesis: none;
 }
@@ -18,4 +25,10 @@ body {
 :focus-visible {
   outline: var(--app-focus-ring);
   outline-offset: 2px;
+}
+
+@media #{breakpoints.$compact} {
+  html {
+    scroll-padding-bottom: 200px;
+  }
 }

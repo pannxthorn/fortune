@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 176 304">
+<clipPath id="bc">
+<rect x="12" y="12" width="152" height="280" rx="6"/>
+</clipPath>
+<rect width="176" height="304" rx="12" fill="#F1E4C3"/>
+<rect x="7" y="7" width="162" height="290" rx="8" fill="#2D3566"/>
+<g clip-path="url(#bc)" stroke="#EBCF90" stroke-width="0.8" opacity="0.38" fill="none">
+<path d="M-160 12 L8 292 M8 12 L-160 292"/>
+<path d="M-132 12 L36 292 M36 12 L-132 292"/>
+<path d="M-104 12 L64 292 M64 12 L-104 292"/>
+<path d="M-76 12 L92 292 M92 12 L-76 292"/>
+<path d="M-48 12 L120 292 M120 12 L-48 292"/>
+<path d="M-20 12 L148 292 M148 12 L-20 292"/>
+<path d="M8 12 L176 292 M176 12 L8 292"/>
+<path d="M36 12 L204 292 M204 12 L36 292"/>
+<path d="M64 12 L232 292 M232 12 L64 292"/>
+<path d="M92 12 L260 292 M260 12 L92 292"/>
+<path d="M120 12 L288 292 M288 12 L120 292"/>
+<path d="M148 12 L316 292 M316 12 L148 292"/>
+<path d="M176 12 L344 292 M344 12 L176 292"/>
+</g>
+<rect x="13" y="13" width="150" height="278" rx="5" fill="none" stroke="#EBCF90" stroke-width="1.4"/>
+<circle cx="88" cy="152" r="50" fill="#2D3566" stroke="#EBCF90" stroke-width="1.4"/>
+<circle cx="88" cy="152" r="44" fill="none" stroke="#EBCF90" stroke-width="0.8"/>
+<polygon points="88.0,112.0 93.0,140.0 116.3,123.7 100.0,147.0 128.0,152.0 100.0,157.0 116.3,180.3 93.0,164.0 88.0,192.0 83.0,164.0 59.7,180.3 76.0,157.0 48.0,152.0 76.0,147.0 59.7,123.7 83.0,140.0" fill="#EBCF90"/>
+<circle cx="88" cy="152" r="9" fill="#2D3566"/>
+<path d="M88 58 a14 14 0 1 0 12 21 a11 11 0 0 1 -12 -21 Z" fill="#EBCF90"/>
+<path d="M88 246 a14 14 0 1 1 -12 -21 a11 11 0 0 0 12 21 Z" fill="#EBCF90"/>
+</svg>

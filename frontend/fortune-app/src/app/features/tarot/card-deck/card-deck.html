@@ -1,0 +1,32 @@
+<ul class="deck" [attr.aria-label]="'tarot.deckLabel' | transloco">
+  @for (index of indexes(); track index) {
+    @let position = positionOf(index);
+    <li>
+      <button
+        #card
+        type="button"
+        class="card"
+        [class.chosen]="position"
+        [attr.tabindex]="index === focusIndex() ? 0 : -1"
+        [attr.aria-pressed]="position !== null"
+        [attr.aria-disabled]="isUnavailable(index) || null"
+        [attr.aria-label]="
+          position
+            ? ('tarot.chosenCard'
+              | transloco
+                : { number: index + 1, position: ('tarot.positions.' + position | transloco) })
+            : ('tarot.card' | transloco: { number: index + 1 })
+        "
+        (click)="press(index)"
+        (keydown)="moveFocus($event, index)"
+      >
+        <img src="assets/illustrations/card-back.svg" alt="" />
+        @if (position) {
+          <span class="mark" aria-hidden="true">{{
+            'tarot.choiceMarks.' + position | transloco
+          }}</span>
+        }
+      </button>
+    </li>
+  }
+</ul>

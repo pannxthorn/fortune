@@ -28,7 +28,8 @@
   "systems": {
     "tarot": {
       "name": "ไพ่ทาโรต์",
-      "summary": "สุ่มไพ่ 1 ใบ หรือ 3 ใบสำหรับอดีต ปัจจุบัน และอนาคต"
+      "summary": "เลือกไพ่ 1 ใบ หรือ 3 ใบสำหรับอดีต ปัจจุบัน และอนาคต",
+      "open": "เปิดหน้าไพ่ทาโรต์"
     },
     "omikuji": {
       "name": "โอมิคุจิ",
@@ -45,6 +46,152 @@
     "saju": {
       "name": "ซาจู",
       "summary": "ดวงสี่เสาแบบเกาหลีจากวันและเวลาเกิด"
+    }
+  },
+  "menu": {
+    "label": "เมนูหลัก",
+    "home": "หน้าแรก",
+    "tarot": "ไพ่ทาโรต์"
+  },
+  "tarot": {
+    "title": "ไพ่ทาโรต์",
+    "instruction": {
+      "one_card": "ตั้งใจถึงเรื่องที่อยากรู้ แล้วเลือกไพ่ 1 ใบ",
+      "three_cards": "ตั้งใจถึงเรื่องที่อยากรู้ แล้วเลือกไพ่ 3 ใบ"
+    },
+    "spreadLabel": "จำนวนไพ่",
+    "spreads": {
+      "one_card": "1 ใบ",
+      "three_cards": "3 ใบ"
+    },
+    "deckLabel": "ไพ่คว่ำทั้งสำรับ",
+    "card": "ไพ่ใบที่ {{number}}",
+    "chosenCard": "ไพ่ใบที่ {{number}}, {{position}}",
+    "chosenCount": "เลือกแล้ว {{count}} จาก {{total}} ใบ",
+    "shuffle": "สับไพ่",
+    "read": "อ่านคำทำนาย",
+    "opening": "กำลังเปิดไพ่",
+    "retry": "ลองอีกครั้ง",
+    "chooseAgain": "เลือกใหม่",
+    "choiceMarks": {
+      "only": "1",
+      "past": "อดีต",
+      "present": "ปัจจุบัน",
+      "future": "อนาคต"
+    },
+    "positions": {
+      "only": "ไพ่ของคุณ",
+      "past": "อดีต",
+      "present": "ปัจจุบัน",
+      "future": "อนาคต"
+    },
+    "errors": {
+      "network": {
+        "title": "เปิดไพ่ไม่สำเร็จ",
+        "detail": "เชื่อมต่อเซิร์ฟเวอร์ไม่ได้ ไพ่ที่เลือกยังอยู่"
+      },
+      "tooMany": {
+        "title": "เปิดถี่เกินไป",
+        "detail": "รอสักครู่ ไพ่ที่เลือกยังอยู่"
+      },
+      "server": {
+        "title": "เปิดไพ่ไม่สำเร็จ",
+        "detail": "เซิร์ฟเวอร์ขัดข้อง ไพ่ที่เลือกยังอยู่"
+      }
+    },
+    "resultHeading": "คำทำนายของคุณ",
+    "upright": "หัวตั้ง",
+    "reversed": "หัวกลับ",
+    "credit": "ภาพไพ่สแกนจากสำรับปี 1909 ซึ่งเป็นสาธารณสมบัติ",
+    "cards": {
+      "the_fool": {
+        "name": "คนเขลา",
+        "englishName": "The Fool"
+      },
+      "the_magician": {
+        "name": "นักมายากล",
+        "englishName": "The Magician"
+      },
+      "the_high_priestess": {
+        "name": "นักบวชหญิง",
+        "englishName": "The High Priestess"
+      },
+      "the_empress": {
+        "name": "จักรพรรดินี",
+        "englishName": "The Empress"
+      },
+      "the_emperor": {
+        "name": "จักรพรรดิ",
+        "englishName": "The Emperor"
+      },
+      "the_hierophant": {
+        "name": "พระสังฆราช",
+        "englishName": "The Hierophant"
+      },
+      "the_lovers": {
+        "name": "คู่รัก",
+        "englishName": "The Lovers"
+      },
+      "the_chariot": {
+        "name": "รถศึก",
+        "englishName": "The Chariot"
+      },
+      "strength": {
+        "name": "พละกำลัง",
+        "englishName": "Strength"
+      },
+      "the_hermit": {
+        "name": "ฤๅษี",
+        "englishName": "The Hermit"
+      },
+      "wheel_of_fortune": {
+        "name": "กงล้อแห่งโชคชะตา",
+        "englishName": "Wheel of Fortune"
+      },
+      "justice": {
+        "name": "ความยุติธรรม",
+        "englishName": "Justice"
+      },
+      "the_hanged_man": {
+        "name": "คนห้อยหัว",
+        "englishName": "The Hanged Man"
+      },
+      "death": {
+        "name": "ความตาย",
+        "englishName": "Death"
+      },
+      "temperance": {
+        "name": "ความพอดี",
+        "englishName": "Temperance"
+      },
+      "the_devil": {
+        "name": "ปีศาจ",
+        "englishName": "The Devil"
+      },
+      "the_tower": {
+        "name": "หอคอย",
+        "englishName": "The Tower"
+      },
+      "the_star": {
+        "name": "ดวงดาว",
+        "englishName": "The Star"
+      },
+      "the_moon": {
+        "name": "ดวงจันทร์",
+        "englishName": "The Moon"
+      },
+      "the_sun": {
+        "name": "ดวงอาทิตย์",
+        "englishName": "The Sun"
+      },
+      "judgement": {
+        "name": "การพิพากษา",
+        "englishName": "Judgement"
+      },
+      "the_world": {
+        "name": "โลก",
+        "englishName": "The World"
+      }
     }
   }
 }

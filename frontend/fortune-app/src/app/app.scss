@@ -9,8 +9,7 @@
 header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 12px 28px;
   padding: 20px 8px;
 }
 
@@ -23,6 +22,60 @@ header {
   color: var(--mat-sys-on-surface);
   text-decoration: none;
   font: var(--app-type-brand);
+}
+
+.menu {
+  display: flex;
+  gap: 4px;
+
+  a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 8px;
+    color: var(--mat-sys-on-surface-variant);
+    text-decoration: none;
+    font: var(--app-type-label);
+  }
+
+  .active {
+    color: var(--mat-sys-primary);
+
+    &::after {
+      content: '';
+      position: absolute;
+      right: 14px;
+      bottom: 2px;
+      left: 14px;
+      height: 3px;
+      border-radius: 2px;
+      background: var(--mat-sys-primary);
+    }
+  }
+}
+
+.icon {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.top {
+  margin-right: auto;
+
+  .icon {
+    display: none;
+  }
+}
+
+.bottom {
+  display: none;
 }
 
 main {
@@ -38,12 +91,21 @@ footer {
 }
 
 @media #{breakpoints.$compact} {
+  // The bottom menu sits at the bottom of the window even when the page is short.
   .shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
     padding: 0;
   }
 
   header {
+    justify-content: space-between;
     padding: 14px 16px;
+  }
+
+  .top {
+    display: none;
   }
 
   // On a phone the page sits straight on the app background, without the large panel.
@@ -56,5 +118,36 @@ footer {
   footer {
     padding: 0 16px 28px;
     text-align: center;
+  }
+
+  .bottom {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    margin-top: auto;
+    display: flex;
+    gap: 0;
+    height: var(--app-bottom-menu-height);
+    border-top: 1px solid var(--mat-sys-outline-variant);
+    background: var(--mat-sys-surface-container);
+
+    a {
+      flex: 1;
+      flex-direction: column;
+      height: 64px;
+      border-radius: 0;
+      font-size: 13px;
+      line-height: 21px;
+    }
+
+    .active::after {
+      top: 0;
+      right: auto;
+      bottom: auto;
+      left: 50%;
+      width: 56px;
+      margin-left: -28px;
+      border-radius: 0 0 3px 3px;
+    }
   }
 }
