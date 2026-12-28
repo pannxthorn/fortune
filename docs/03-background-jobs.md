@@ -33,15 +33,16 @@ trigger per user, which would mean thousands of triggers to manage.
 The lucky colour is the same for everyone on a given day, and the colour to avoid depends on the
 birth weekday. So the message depends only on **birth weekday (8) × language (2)**, and there are at
 most **16 different messages a day**. The eight birth-weekday types are Sunday to Saturday plus
-Wednesday night (Rahu); a birth before 06:00 counts as the previous day.
+Wednesday night (Rahu, 18:00 to before 06:00 the next day); a birth before 06:00 counts as the previous day.
 
 1. Load the members who are due today, through the Membership and Billing contracts
-2. **Reserve** a `NotificationLog` row for each of them (status `Pending`). A row that already exists
-   is skipped, and only members whose row this run created are sent to.
-3. Group them by birth weekday and language
-4. Calculate each group's colours once, in the Domain layer
-5. Split each group into batches of at most 500 recipients. Give each batch a new retry key and store
-   it on the batch's log rows.
+2. Group them by birth weekday and language
+3. Calculate each group's colours once, in the Domain layer
+4. Split each group into batches of at most 500 recipients, and give each batch a new retry key
+5. **Reserve** in **one transaction**: insert a `NotificationLog` row (status `Pending`) for each member,
+   carrying its batch's retry key. A row that already exists is skipped. A batch is the set of rows that
+   share a retry key, so it holds only the members whose row this transaction created, and no `Pending`
+   row ever exists without a key.
 6. Send each batch with **LINE multicast**, passing the retry key in the `X-Line-Retry-Key` header
 7. Mark the rows `Sent`, or `Failed` if LINE rejected the request
 
@@ -54,8 +55,8 @@ The `notification_log` table has a unique key on `(user_id, date, type, channel)
 - **Reserve before sending.** The row is written before the LINE call, so a second run or a second
   worker cannot reserve the same member again and sends nothing to them.
 - **Resend with the same retry key.** If the worker stops after reserving but before marking rows
-  `Sent`, the next run finds the `Pending` rows and sends each batch again with the **same** recipients,
-  message and retry key. If LINE already accepted the first request, it answers `409 Conflict` and sends
+  `Sent`, the next run finds the `Pending` rows, groups them by their stored retry key, and sends each
+  batch again with the **same** recipients, message and retry key. If LINE already accepted the first request, it answers `409 Conflict` and sends
   nothing, so the job marks the rows `Sent`.
 - A LINE retry key is valid for 24 hours, so a resend must happen the same day
   ([LINE: Retry failed API requests](https://developers.line.biz/en/docs/messaging-api/retrying-api-request/)).
