@@ -1,10 +1,11 @@
-# ADR 0012 — Readings come from traditional texts, not AI
+# ADR 0012 — No AI at runtime; content drafted with AI help from named texts
 
 **Status:** Accepted · 2026-12 (revised 2026-12-28)
 
 ## Context
 Readings could be written by an AI model for each user, or taken from the rules and
-interpretations of each tradition's texts. Tarot draws are random, so "the same input" has to mean
+interpretations of each tradition's texts. Writing all content by hand, in two languages, is the
+biggest effort in the project. Tarot draws are random, so "the same input" has to mean
 the cards that were drawn, not the request.
 
 ## Decision
@@ -14,8 +15,9 @@ words from public-domain sources.
 
 - **Draws are random, text is fixed.** The server draws tarot cards (one-card and three-card spreads,
   50 % chance of reversed). The same drawn cards always give the same text.
-- **Who writes the content.** Claude drafts the text from **named public-domain texts**, and the
-  project owner reviews it before it is merged. The app calls no AI at runtime.
+- **No AI at runtime.** The app never generates a reading with AI while it is being used.
+- **Who writes the content.** The content is drafted with AI help from **named public-domain texts**,
+  and the project owner reviews every piece before it is merged.
 - **Named sources.**
   - Tarot: A. E. Waite, *The Pictorial Key to the Tarot*.
   - Lucky colour: the colour for the day comes from Sunthorn Phu's *Sawatdi Raksa* (สวัสดิรักษาคำกลอน).
@@ -36,7 +38,7 @@ words from public-domain sources.
 
 **Negative**
 
-- Content has to be written for every system, in both languages, and reviewed by hand. This is the
+- Content has to be drafted for every system, in both languages, and every piece reviewed by hand. This is the
   biggest effort in the project, and it is why the MVP has only five systems.
 
 ## Alternatives considered

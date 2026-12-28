@@ -38,5 +38,5 @@ architecture, testing, background jobs, authentication, subscriptions and cross-
 | [0009](adr/0009-quartz-for-scheduled-jobs.md) | Quartz.NET for scheduled jobs |
 | [0010](adr/0010-aspnet-identity.md) | ASP.NET Core Identity instead of custom auth |
 | [0011](adr/0011-stripe-test-mode-subscriptions.md) | Monthly/yearly subscriptions in Stripe test mode |
-| [0012](adr/0012-readings-from-traditional-texts.md) | Readings come from traditional texts, not AI |
+| [0012](adr/0012-readings-from-traditional-texts.md) | No AI at runtime; content drafted with AI help from named texts |
 | [0013](adr/0013-file-and-function-size-limits.md) | Moderate file and function size limits |

@@ -11,7 +11,7 @@ Add a row here before you introduce a new term.
 | สีกาลกิณี | `UnluckyColor` | The colour to avoid: the kalakini colour of the member's birth weekday, from Mahathaksa |
 | สวัสดิรักษาคำกลอน | `SawatdiRaksa` | Sunthorn Phu's poem; source of the colour for each weekday |
 | วันเกิด (วันในสัปดาห์) | `BirthWeekday` | One of 8 birth-weekday types: Sunday to Saturday, plus Wednesday night. A birth before 06:00 counts as the previous day. |
-| พุธกลางคืน (ราหู) | `WednesdayNight` | The eighth birth-weekday type, ruled by Rahu |
+| พุธกลางคืน (ราหู) | `WednesdayNight` | The eighth birth-weekday type, ruled by Rahu: 18:00 on Wednesday to before 06:00 on Thursday |
 | ข้อมูลวันเดือนปีเวลาเกิด | `BirthData` | Birth date, the time of birth when known, and the birth place's time zone |
 | มหาทักษา | `Mahathaksa` | Thai astrology system based on 8 planetary positions |
 | ทักษา (ภูมิ) | `ThaksaPosition` | One of the 8 positions in Mahathaksa |

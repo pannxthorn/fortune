@@ -58,8 +58,11 @@ Mahathaksa and the lucky colour use the **birth weekday**, which has **eight** t
 Sunday to Saturday, plus **Wednesday night (Rahu, ราหู)** as a separate type.
 
 - A Thai day starts at **06:00**, so a birth before 06:00 counts as the previous day.
-- If the birth time is unknown, a Wednesday birth counts as **Wednesday daytime**, and the app tells
-  the user so.
+- **Wednesday night** runs from **18:00 on Wednesday to before 06:00 on Thursday**. A birth on
+  Thursday before 06:00 is therefore Wednesday night, not Thursday.
+- If the birth time is unknown, the birth weekday is the weekday of the calendar date as given, with no
+  06:00 adjustment. A Wednesday birth counts as **Wednesday daytime**. The app tells the user that
+  their birth weekday was set this way.
 - These rules apply to the Thai systems only. Saju has its own day boundary (below).
 
 ### Lucky colour of the day
@@ -123,9 +126,10 @@ Design details: [Background jobs](03-background-jobs.md).
 
 ## Content
 
-- Readings come from **traditional texts**, not AI-generated text ([ADR 0012](adr/0012-readings-from-traditional-texts.md)).
-- Claude drafts the text from **named public-domain texts**, and the project owner reviews every
-  piece before it is merged. The app calls no AI at runtime.
+- The app **does not generate readings with AI at runtime**. Readings come from stored content
+  ([ADR 0012](adr/0012-readings-from-traditional-texts.md)).
+- The content is **drafted with AI help** from **named public-domain texts**, and the project owner
+  reviews every piece before it is merged.
 - **Tarot's** main source is A. E. Waite, *The Pictorial Key to the Tarot*. Every other system names
   its source text before its work starts.
 - Content is stored as **data** (seed files and database tables with `th` and `en` columns), never hardcoded.
@@ -169,4 +173,3 @@ iOS is not part of the MVP: building and running it needs a Mac.
 ## Open questions
 
 - Source text and rules for **Set Phra Chom Klao (เศษพระจอมเกล้า)**
-- When **Wednesday night (Rahu)** starts, to be confirmed from the source text before birth weekdays are implemented
