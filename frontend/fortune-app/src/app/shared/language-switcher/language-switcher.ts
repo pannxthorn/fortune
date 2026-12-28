@@ -7,6 +7,7 @@ import { AVAILABLE_LANGUAGES, Language } from '../../core/i18n/languages';
   selector: 'app-language-switcher',
   imports: [MatButtonToggleModule, TranslocoPipe],
   templateUrl: './language-switcher.html',
+  styleUrl: './language-switcher.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class LanguageSwitcher {

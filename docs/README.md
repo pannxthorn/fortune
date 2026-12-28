@@ -20,6 +20,7 @@ architecture, testing, background jobs, authentication, subscriptions and cross-
 | 3 | [Background jobs](03-background-jobs.md) | The daily notification job, built on Quartz.NET |
 | 4 | [Coding standards](04-coding-standards.md) | How code is written and enforced |
 | 5 | [Cost & hosting](05-cost-and-hosting.md) | How the whole system runs for free |
+| — | [Design](design/README.md) | Colour tokens, type, shapes and approved mockups |
 | — | [Glossary](GLOSSARY.md) | Thai ↔ English domain terms used in code |
 | — | [Decision records](adr/) | Why each major choice was made, and what was rejected |
 
@@ -40,3 +41,4 @@ architecture, testing, background jobs, authentication, subscriptions and cross-
 | [0011](adr/0011-stripe-test-mode-subscriptions.md) | Monthly/yearly subscriptions in Stripe test mode |
 | [0012](adr/0012-readings-from-traditional-texts.md) | No AI at runtime; content drafted with AI help from named texts |
 | [0013](adr/0013-file-and-function-size-limits.md) | Moderate file and function size limits |
+| [0014](adr/0014-app-theme-and-bundled-assets.md) | One dark navy and gold theme, bundled fonts and original illustrations |

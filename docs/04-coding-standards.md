@@ -148,6 +148,8 @@ come from the source texts (see [Product concept](01-product-concept.md#lucky-co
 - Folders by feature (`features/tarot`, `features/saju`, …)
 - Container components fetch data. Presentational components only render.
 - All user-facing text goes through Transloco keys. Never hardcode Thai or English strings.
+- Colours, fonts and radii come from the theme variables (`--mat-sys-*`, `--app-*`), never a colour
+  code in a component (see [Design](design/README.md)).
 
 ## 12. Rust (Tauri)
 

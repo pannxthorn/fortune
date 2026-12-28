@@ -35,6 +35,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: No colour codes outside the theme
+        run: npm run check:colors
+
       - name: Test
         run: npm test -- --watch=false
 

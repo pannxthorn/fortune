@@ -48,7 +48,7 @@ flowchart LR
 | Logging / tracing | Serilog + OpenTelemetry | — |
 | API docs | Microsoft.AspNetCore.OpenApi + Scalar | — |
 | Frontend | Angular (standalone components, signals), Transloco for th/en | [ADR 0003](adr/0003-tauri-for-desktop-and-mobile.md) |
-| UI components | Angular Material (MIT) | — |
+| UI components | Angular Material (MIT), one dark theme, bundled fonts | [ADR 0014](adr/0014-app-theme-and-bundled-assets.md) |
 | App shell | Tauri 2 (desktop + mobile) | [ADR 0003](adr/0003-tauri-for-desktop-and-mobile.md) |
 | Tests | xUnit, Shouldly, Testcontainers | — |
 | CI/CD | GitHub Actions | — |
@@ -204,7 +204,11 @@ frontend/fortune-app/
 │     ├─ saju/
 │     ├─ membership/
 │     └─ billing/
-├─ src/assets/i18n/  th.json, en.json
+├─ src/styles/       the theme (colours, fonts, type roles), font faces, breakpoints
+├─ src/assets/
+│  ├─ i18n/          th.json, en.json
+│  ├─ fonts/         bundled .woff2 files with each font's OFL licence
+│  └─ illustrations/ SVG drawings made for this project
 └─ src-tauri/        Rust (Tauri 2 shell): window, capabilities, and later the notification,
                      secure storage and deep link plugins
 ```
@@ -213,6 +217,15 @@ frontend/fortune-app/
 - Container components fetch data. Presentational components only render.
 - **Transloco** switches language at runtime without a rebuild
 - **Angular Material** for UI components
+- **Theme:** colours, fonts and shapes are defined only in `src/styles/_theme.scss`. Components use the
+  `--mat-sys-*` and `--app-*` variables and never a colour code, which `npm run check:colors` checks
+  in CI. One dark look, no light/dark switch. Tokens and mockups: [docs/design/](design/README.md),
+  reasons: [ADR 0014](adr/0014-app-theme-and-bundled-assets.md).
+- **Fonts** (Prompt, IBM Plex Sans Thai Looped) are bundled, so no request goes to a font CDN.
+  Headings use line height 1.5 and body text 1.8, so Thai vowels and tone marks are not clipped.
+- **Menu:** shows only pages that exist. Each new page adds its own menu item in its own PR.
+- **Illustrations** are SVG files drawn for this project, one per picture, so colour codes stay out of
+  the page templates and stylesheets.
 - Static assets (tarot card art, omikuji slips) are bundled with the app, so no blob storage is needed.
   Tarot art comes from scans of the public-domain 1909 deck, with the source credited
   (see [ADR 0012](adr/0012-readings-from-traditional-texts.md)).

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 170">
+<view id="compact" viewBox="88 13 144 144"/>
+<g transform="translate(28.8 15.3) scale(.82)">
+<rect x="89" y="13" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="111" cy="35" r="9" fill="#EE9DB4"/>
+<rect x="138" y="13" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="160" cy="35" r="9" fill="#EE9DB4"/>
+<rect x="187" y="13" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="209" cy="35" r="9" fill="#EE9DB4"/>
+<rect x="89" y="62" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="111" cy="84" r="9" fill="#EE9DB4"/>
+<rect x="138" y="62" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<polygon points="160.0,67.0 162.3,78.5 172.0,72.0 165.5,81.7 177.0,84.0 165.5,86.3 172.0,96.0 162.3,89.5 160.0,101.0 157.7,89.5 148.0,96.0 154.5,86.3 143.0,84.0 154.5,81.7 148.0,72.0 157.7,78.5" fill="#F3F1EA"/>
+<rect x="187" y="62" width="44" height="44" rx="6" fill="#EE9DB4" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="209" cy="84" r="9" fill="#1D2138"/>
+<rect x="89" y="111" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="111" cy="133" r="9" fill="#EE9DB4"/>
+<rect x="138" y="111" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="160" cy="133" r="9" fill="#EE9DB4"/>
+<rect x="187" y="111" width="44" height="44" rx="6" fill="#1D2138" stroke="#EE9DB4" stroke-width="1.6"/>
+<circle cx="209" cy="133" r="9" fill="#EE9DB4"/>
+</g>
+</svg>

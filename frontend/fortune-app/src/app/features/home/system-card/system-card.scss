@@ -1,0 +1,115 @@
+@use 'breakpoints';
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+mat-card {
+  height: 100%;
+  overflow: hidden;
+}
+
+.illustration {
+  display: block;
+  flex: none;
+  height: 210px;
+  background: var(--mat-sys-surface-container-highest);
+
+  :host(.members) & {
+    height: 170px;
+  }
+}
+
+.illustration img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 4px;
+  padding: 18px 20px 20px;
+}
+
+.title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 8px;
+}
+
+// A narrow card moves the country to the next line instead of breaking the name.
+h3 {
+  flex: none;
+  margin: 0;
+  font: var(--app-type-card-title);
+}
+
+.lock {
+  flex: none;
+  fill: none;
+  stroke: var(--mat-sys-tertiary);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.country {
+  margin-left: auto;
+  font: var(--app-type-small);
+  color: var(--mat-sys-on-surface-variant);
+}
+
+.summary {
+  margin: 0 0 auto;
+  font: var(--app-type-body);
+  color: var(--mat-sys-on-surface-variant);
+  text-wrap: pretty;
+}
+
+.status {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 3px 12px;
+  border: 1px solid var(--mat-sys-outline);
+  border-radius: var(--app-radius-badge);
+  font: var(--app-type-badge);
+}
+
+@media #{breakpoints.$compact} {
+  .illustration {
+    height: 150px;
+  }
+
+  // Members' cards lie flat on a phone: a narrow picture on the left, the text on the right.
+  :host(.members) {
+    mat-card {
+      flex-direction: row;
+    }
+
+    .illustration {
+      width: 96px;
+      height: auto;
+    }
+
+    .illustration img {
+      object-fit: contain;
+    }
+
+    .body {
+      flex: 1;
+      min-width: 0;
+      gap: 2px;
+      padding: 14px 16px 16px;
+    }
+
+    .summary {
+      margin-bottom: 0;
+    }
+  }
+}

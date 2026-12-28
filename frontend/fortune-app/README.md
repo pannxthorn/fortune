@@ -17,6 +17,7 @@ Run these in `frontend/fortune-app`.
 | `npm start`                 | Serves the app at http://localhost:4200 and reloads on change            |
 | `npm test -- --watch=false` | Runs the unit tests once (Vitest)                                        |
 | `npm run lint`              | Runs angular-eslint, including the size limits from the coding standards |
+| `npm run check:colors`      | Fails when a component under `src/app` writes a colour code itself       |
 | `npm run format:check`      | Checks formatting with Prettier (`npm run format` fixes it)              |
 | `npm run build`             | Builds for production into `dist/fortune-app`                            |
 

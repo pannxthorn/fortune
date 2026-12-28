@@ -35,7 +35,7 @@ describe('App', () => {
   it('shows Thai text by default', async () => {
     const fixture = await renderApp();
 
-    expect(heading(fixture)).toBe('ดูดวงจากหลายศาสตร์ทั่วโลก');
+    expect(heading(fixture)).toBe('ดูดวงจาก หลายศาสตร์ทั่วโลก');
   });
 
   it('switches the text on screen between Thai and English without a reload', async () => {
@@ -48,7 +48,15 @@ describe('App', () => {
 
     expect(englishHeading).toBe('Fortune-telling from around the world');
     expect(englishLang).toBe('en');
-    expect(heading(fixture)).toBe('ดูดวงจากหลายศาสตร์ทั่วโลก');
+    expect(heading(fixture)).toBe('ดูดวงจาก หลายศาสตร์ทั่วโลก');
     expect(document.documentElement.lang).toBe('th');
+  });
+
+  it('shows no navigation menu while the home page is the only page', async () => {
+    const fixture = await renderApp();
+
+    const root = fixture.nativeElement as HTMLElement;
+
+    expect(root.querySelector('nav')).toBeNull();
   });
 });

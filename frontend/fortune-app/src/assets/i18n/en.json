@@ -8,9 +8,16 @@
     "en": "English"
   },
   "home": {
-    "title": "Fortune-telling from around the world",
+    "titleLead": "Fortune-telling from",
+    "titleAccent": "around the world",
     "subtitle": "Thai, Korean, Japanese and Western divination in one place",
-    "comingSoon": "Coming soon"
+    "freeTitle": "Free",
+    "freeSubtitle": "No account needed",
+    "membersTitle": "For members",
+    "membersSubtitle": "Read from your date of birth",
+    "membersOnly": "Members only",
+    "comingSoon": "Coming soon",
+    "disclaimer": "All readings are for entertainment purposes"
   },
   "countries": {
     "italy": "Italy",
